@@ -6,13 +6,13 @@
 
 @media screen{.row{grid-template-columns:285px 68px 68px 1fr 110px}.row select{width:65px}.tools{display:flex;gap:5px;justify-content:center}.tools button{font-size:13px;padding:5px 9px;margin:0;background:white}.tools .del{color:#aa3427;border-color:#e4c9c3}.tools .del:hover{background:#ffebe8}.tools button:hover{background:#def2ed}.row:hover:not(.top){background:#edf7f5}.add{background:#00776b!important;color:white;border:0}.top .add{padding:5px 10px;margin-left:12px}.top{position:sticky;top:65px;z-index:1}body{overflow-x:auto}nav{min-width:950px}nav button{margin:0!important}nav .add{margin-left:auto!important;background:#86ead1!important;color:#102c40}nav button:not(.add){background:white}dialog{border:none;padding:26px;width:440px;border-radius:14px;color:#142f42;box-shadow:0 20px 70px #1225}dialog::backdrop{background:#102c4088}dialog h2{margin:0 0 20px}dialog label{display:block;font-weight:bold;margin:13px 0;flex:1}dialog input,dialog select{display:block;width:100%;padding:10px;font:inherit;font-weight:400;margin-top:6px;border:1px solid #b5c7ce;border-radius:5px}dialog .pair{display:flex;gap:14px}dialog footer{display:flex;gap:10px;margin-top:20px}dialog footer button:first-child{background:white}dialog small{color:#526978}dialog input[type=checkbox]{display:inline;width:auto;margin-right:6px}#err{color:#aa3427}.grid i{overflow:hidden}}
 @media print{dialog{display:none}.row{break-inside:avoid}section:first-child .row{min-height:var(--rh,39px)}section:first-child .grid{padding:2px 0}section:first-child i{line-height:var(--lh,25px)}}
-</style>
+@media screen{.line .grid i::before,.line .grid i::after{content:"";position:absolute;top:0;bottom:0;width:min(10px,33%);cursor:ew-resize;background:linear-gradient(#fffa,#fffa) center/2px 45% no-repeat}.line .grid i::before{left:0}.line .grid i::after{right:0}}</style>
 <style>
 @media screen and (max-width:1350px){
 body{overflow-x:hidden}nav{min-width:0;position:static;font-size:12px;padding:12px;gap:6px}nav button{font-size:12px;padding:7px 9px}nav .add{margin-left:0!important}nav em{width:100%}
 section{width:auto;margin:10px;padding:15px;overflow-x:auto}header{font-size:11px}h1{font-size:21px}.months,.op{grid-template-columns:1fr}.mode{flex-wrap:wrap}.mode button{font-size:12px;padding:6px}.mode button:last-child{margin:0}
 .line,.dept-row,.band{min-width:1220px}.line.top{position:static}.month{min-height:auto}dialog{max-width:96vw}.summary{display:inline-block;margin:0 6px}.note{font-size:13px}section:first-child:before{content:"표를 좌우로 밀어 일정을 확인하세요.";display:block;font-size:12px;color:#486372;margin-bottom:10px}}
-</style><nav>2027 디자인부　·　기간 선택 또는 막대 끌기　<em id="state">수정 내용은 이 브라우저에만 저장됩니다</em><button class="add" onclick="editor()">＋ 업무 추가</button><button onclick="saveDoc()">수정본 저장</button><button onclick="undo()">실행 취소</button><button onclick="window.print()">인쇄 / PDF</button></nav><main></main>
+</style><nav>2027 디자인부　·　시작·종료월 선택 또는 막대 양끝 끌기　<em id="state">수정 내용은 이 브라우저에만 저장됩니다</em><button class="add" onclick="editor()">＋ 업무 추가</button><button onclick="saveDoc()">수정본 저장</button><button onclick="undo()">실행 취소</button><button onclick="window.print()">인쇄 / PDF</button></nav><main></main>
 <style>
 .line{display:grid;grid-template-columns:145px 290px 72px 45px 65px 65px 1fr 94px;gap:3px;align-items:center;font-size:13px;min-height:43px;border-bottom:1px solid #dce6eb;break-inside:avoid}
 .line>div{padding:3px 4px;overflow-wrap:anywhere}.line:nth-child(even):not(.top){background:#f4f8fa}.line select{width:62px}.line .grid{padding:4px 0}.line .grid i{font-size:11px}.line.top{font-weight:bold;min-height:35px}.line .tools button{padding:5px}.line .dept,.prio{text-align:center}.line .name{font-weight:bold}
@@ -51,9 +51,26 @@ function persist(){if(!online)return;try{localStorage.setItem(storeKey,JSON.stri
 function track(){queueMicrotask(persist);hist.push(JSON.stringify(d));if(hist.length>80)hist.shift();msg.textContent='저장 전 변경 있음'}
 function undo(){if(hist.length){queueMicrotask(persist);Object.assign(d,JSON.parse(hist.pop()));draw();msg.textContent='실행 취소됨 · 수정본 저장 필요'}}
 function edit(key,i,j){let v=j==null?d[key][i]:d[key][i][j];return '<div contenteditable="plaintext-only" data-path="'+[key,i,j].join('/')+'">'+esc(v)+'</div>'}
-function options(i,j){return '<select aria-label="'+(i+1)+'번 업무 '+(j===1?'시작월':'종료월')+'" onchange="change('+i+','+j+',+this.value)">'+Array.from({length:12},(_,n)=>'<option value="'+(n+1)+'" '+(d.tasks[i][j]===n+1?'selected':'')+'>'+(n+1)+'월</option>').join('')+'</select>'}
-function change(i,j,x){let t=d.tasks[i];track();t[j]=x;if(t[1]>t[2]||t[4]===21)t[3-j]=x;draw()}
-function drag(e,i){document.activeElement.blur();e.preventDefault();let el=e.target,t=d.tasks[i],len=t[2]-t[1],a=t[1],w=el.parentNode.clientWidth/12;el.setPointerCapture(e.pointerId);el.onpointermove=f=>{a=Math.max(1,Math.min(12-len,t[1]+Math.round((f.clientX-e.clientX)/w)));el.style.gridColumn=a+' / span '+(len+1);el.textContent=period(a,a+len)};el.onpointerup=()=>{if(a!==t[1]){track();t[1]=a;t[2]=a+len}draw()};el.onpointercancel=draw}
+function options(i,j){return '<select aria-label="'+(i+1)+'번 업무 '+(j===1?'시작월':'종료월')+'" onchange="setMonth('+i+','+j+',+this.value)">'+Array.from({length:12},(_,n)=>'<option value="'+(n+1)+'" '+(d.tasks[i][j]===n+1?'selected':'')+'>'+(n+1)+'월</option>').join('')+'</select>'}
+function setMonth(i,j,x){let t=d.tasks[i];track();t[j]=x;if(t[1]>t[2])t[3-j]=x;draw()}
+function drag(e,i){
+ if(!e.isPrimary||e.button!==0)return
+ document.activeElement.blur();e.preventDefault()
+ const el=e.currentTarget,t=d.tasks[i],left=t[1],right=t[2],w=el.parentNode.getBoundingClientRect().width/12,box=el.getBoundingClientRect(),edge=Math.min(10,box.width/3),x=e.clientX
+ const mode=x-box.left<=edge?'start':box.right-x<=edge?'end':'move'
+ let a=left,b=right,moved=false
+ el.setPointerCapture(e.pointerId)
+ el.onpointermove=f=>{
+ const dx=f.clientX-x,step=Math.round(dx/w)
+ if(Math.abs(dx)>4)moved=true
+ if(mode==='start')a=Math.max(1,Math.min(right,left+step))
+ else if(mode==='end')b=Math.min(12,Math.max(left,right+step))
+ else{a=Math.max(1,Math.min(12-right+left,left+step));b=a+right-left}
+ el.style.gridColumn=a+' / span '+(b-a+1);el.textContent=period(a,b)
+ }
+ el.onpointerup=()=>{if(a!==left||b!==right){track();t[1]=a;t[2]=b;draw()}else if(!moved)editor(i)}
+ el.onpointercancel=draw
+}
 const period=(a,b)=>a===b?a+'월':a+'–'+b+'월'
 function saveDoc(){document.activeElement.blur();let root=document.documentElement.cloneNode(true);root.querySelector('main').innerHTML='';root.querySelector('dialog').removeAttribute('open');root.querySelector('#data').textContent=JSON.stringify(d).replaceAll('<','\\u003c');root.querySelector('#state').textContent='수정 후 파일로 저장하세요';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+root.outerHTML],{type:'text/html;charset=utf-8'}));a.download='2027_디자인부_일정편집_수정본.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg.textContent='다운로드 폴더 확인'}
 
@@ -63,8 +80,8 @@ function editor(i=-1){
  document.activeElement.blur();sel=i;let t=d.tasks[i]||['',1,1,2,-1,true,'','','']
  f.category.selectedIndex=t[9]??3;f.titleText.value=t[0];f.desc.value=t[6];f.dept.value=t[7];f.rank.value=t[8];f.linked.checked=t[5]
  for(let key of ['start','end'])f[key].innerHTML=Array.from({length:12},(_,n)=>'<option value="'+(n+1)+'">'+(n+1)+'월</option>').join('')
- f.start.value=t[1];f.end.value=t[2];f.end.disabled=t[4]===21
- f.start.onchange=()=>{if(f.end.disabled||+f.end.value<+f.start.value)f.end.value=f.start.value};panel.showModal();f.titleText.focus()
+ f.start.value=t[1];f.end.value=t[2];f.end.disabled=false;f.end.onchange=()=>{if(+f.end.value<+f.start.value)f.start.value=f.end.value}
+ f.start.onchange=()=>{if(+f.end.value<+f.start.value)f.end.value=f.start.value};panel.showModal();f.titleText.focus()
 }
 form.onsubmit=e=>{e.preventDefault();if(!f.titleText.value.trim()||+f.end.value<+f.start.value)return alert('업무명과 시작·종료월을 확인하세요.');track();let i=sel<0?d.tasks.length:sel;d.tasks[i]=[f.titleText.value.trim(),+f.start.value,+f.end.value,team(f.dept.value.trim()),d.tasks[i]?.[4]??-1,f.linked.checked,f.desc.value,f.dept.value.trim(),f.rank.value,f.category.selectedIndex];panel.close();reorder(i)}
 function removeTask(i){track();d.tasks.splice(i,1);draw();msg.textContent='업무 삭제됨 · 실행 취소 가능'}
@@ -92,7 +109,7 @@ function departmentPage(){
 }
 function table(){
  let x='<div class="line top"><div>카테고리</div><div>분류</div><div>상세분류</div><div class="dept">담당부서</div><div>순위</div><span class="screen">시작</span><span class="screen">종료</span><div class="grid">'+Array.from({length:12},(_,i)=>i>=7?'<span class="season '+(i===7||i===11?'edge':'mid')+'">'+(i+1)+'월<small>'+(i===7?'시즌 시작':i===11?'시즌 종료':'시즌')+'</small></span>':'<span>'+(i+1)+'월</span>').join('')+'</div><div class="screen">업무 관리</div></div>'
- ordered().forEach(i=>{let [title,a,b,k,id,l,desc,dept,rank]=d.tasks[i];x+='<div class="line" id="task'+i+'">'+category(i)+'<div class="name">'+esc(title)+'</div><div>'+esc(desc)+'</div><div class="dept">'+esc(dept)+'</div><div class="prio">'+esc(rank)+'</div><span class="screen">'+options(i,1)+'</span><span class="screen">'+options(i,2)+'</span><div class="grid"><i style="grid-column:'+a+' / span '+(b-a+1)+';background:'+colors[k]+'" onpointerdown="drag(event,'+i+')">'+period(a,b)+'</i></div><div class="screen tools"><button onclick="editor('+i+')">수정</button><button class="del" onclick="removeTask('+i+')">삭제</button></div></div>'})
+ ordered().forEach(i=>{let [title,a,b,k,id,l,desc,dept,rank]=d.tasks[i];x+='<div class="line" id="task'+i+'">'+category(i)+'<div class="name">'+esc(title)+'</div><div>'+esc(desc)+'</div><div class="dept">'+esc(dept)+'</div><div class="prio">'+esc(rank)+'</div><span class="screen">'+options(i,1)+'</span><span class="screen">'+options(i,2)+'</span><div class="grid"><i style="grid-column:'+a+' / span '+(b-a+1)+';background:'+colors[k]+'" title="양끝 끌기: 기간 조절 / 가운데 끌기: 이동 / 클릭: 수정" onpointerdown="drag(event,'+i+')">'+period(a,b)+'</i></div><div class="screen tools"><button onclick="editor('+i+')">수정</button><button class="del" onclick="removeTask('+i+')">삭제</button></div></div>'})
  return x+'<div class="screen"><button class="add" onclick="editor()">＋ 업무 추가</button>　카테고리를 바꾸면 자동 정렬됩니다. 막대 색은 담당부서를 나타냅니다.</div>'
 }
 function draw(){
