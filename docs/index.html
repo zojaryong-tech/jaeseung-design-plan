@@ -12,7 +12,7 @@
 body{overflow-x:hidden}nav{min-width:0;position:static;font-size:12px;padding:12px;gap:6px}nav button{font-size:12px;padding:7px 9px}nav .add{margin-left:0!important}nav em{width:100%}
 section{width:auto;margin:10px;padding:15px;overflow-x:auto}header{font-size:11px}h1{font-size:21px}.months,.op{grid-template-columns:1fr}.mode{flex-wrap:wrap}.mode button{font-size:12px;padding:6px}.mode button:last-child{margin:0}
 .line,.dept-row,.band{min-width:1220px}.line.top{position:static}.month{min-height:auto}dialog{max-width:96vw}.summary{display:inline-block;margin:0 6px}.note{font-size:13px}section:first-child:before{content:"표를 좌우로 밀어 일정을 확인하세요.";display:block;font-size:12px;color:#486372;margin-bottom:10px}}
-</style><nav><span class="guideHint">2027 디자인부</span><em id="state">수정 내용은 이 브라우저에만 저장됩니다</em><a href="#plan" class="goPlan">← 연간표</a><a href="#sns">SNS·디자인</a><a href="#bidplan">입찰 연간계획</a><a href="https://zojaryong-tech.github.io/jaeseung-design-plan/bids.html?v=bid27">입찰 관리 ↗</a><a href="#awards" class="goAwards">공모전</a><button class="add" onclick="editor()">＋ 업무 추가</button><button onclick="saveDoc()">수정본 저장</button><button onclick="undo()">실행 취소</button><button onclick="window.print()">인쇄 / PDF</button></nav><main></main>
+</style><nav><span class="guideHint">2027 디자인부</span><em id="state">수정 내용은 이 브라우저에만 저장됩니다</em><a href="#plan" class="goPlan">← 연간표</a><a href="#sns">SNS·디자인</a><a href="#bidplan">입찰 연간계획</a><a href="https://zojaryong-tech.github.io/jaeseung-design-plan/bids.html?v=full2027">입찰 관리 ↗</a><a href="#awards" class="goAwards">공모전</a><button class="add" onclick="editor()">＋ 업무 추가</button><button onclick="saveDoc()">수정본 저장</button><button onclick="undo()">실행 취소</button><button onclick="window.print()">인쇄 / PDF</button></nav><main></main>
 <style>
 .line{display:grid;grid-template-columns:145px 290px 72px 45px 65px 65px 1fr 94px;gap:3px;align-items:center;font-size:13px;min-height:43px;border-bottom:1px solid #dce6eb;break-inside:avoid}
 .line>div{padding:3px 4px;overflow-wrap:anywhere}.line:nth-child(even):not(.top){background:#f4f8fa}.line select{width:62px}.line .grid{padding:4px 0}.line .grid i{font-size:11px}.line.top{font-weight:bold;min-height:35px}.line .tools button{padding:5px}.line .dept,.prio{text-align:center}.line .name{font-weight:bold}
@@ -148,7 +148,7 @@ body.planDetail nav .currentPlan{background:#c0f5e8;border-radius:5px;color:#0a4
  .months{gap:7px}
  .planSheet.selectedPlan{break-after:auto}
 }
-</style><style>#bidplan .planBanner{grid-template-columns:repeat(4,minmax(0,1fr))}#bidplan .planBanner small{overflow-wrap:anywhere}@media screen and (max-width:1050px){#bidplan .planBanner{grid-template-columns:repeat(2,minmax(0,1fr))}}@media screen and (max-width:550px){#bidplan .planBanner{grid-template-columns:1fr}}@media print{#bidplan .planBanner small{font-size:10px}#bidplan .planBanner>div{padding:6px}#bidplan .planGrid td{padding:4px 5px}}</style><script id="data" type="application/json">{"tasks":[["포트폴리오 캘린더",1,3,0,2,true,"촬영, 보정, 썸네일, 롤페이지","디자인팀","1",0],["캘린더",2,6,0,5,true,"월판. 그림판, 벽걸이 9종*8종","디자인팀","2",0],["캘린더",2,6,0,6,true,"기존기성 및 신규 기성 각1종","디자인팀","2",0],["캘린더 생산",6,8,1,16,true,"기성삼각대, 캘린더 생산","제작부","",0],["CA 디자인 공모전",2,5,0,27,true,"고객용 달력 선정·영문 설명·5/7 정규 마감","디자인팀","",0],["포트폴리오 아카이브",1,3,0,0,true,"촬영, 보정, 썸네일, 롤페이지","디자인팀","1",1],["신제품",1,3,0,12,true,"아카이브 신제품 리서치 및 업로드*중국(디자인팀+영업팀)","디자인팀","",1],["D&AD 패키지 공모전",1,4,0,28,true,"웰컴키트 검토·4/7 결제 기한·4/14 제출·실물 4/21 도착","디자인팀","",1],["포트폴리오 다이어리",1,3,0,1,true,"촬영, 보정, 썸네일, 롤페이지","디자인팀","1",2],["기성다이어리",2,5,0,3,true,"24종 월판 2028교체","디자인팀","2",2],["기성다이어리",6,8,0,4,true,"촬영, 보정, 썸네일, 롤페이지","디자인팀","",2],["카다로그",7,8,0,9,true,"다이어리","디자인팀","",2],["다이어리 생산",5,7,1,14,true,"25절 / 32절 기성다이어리","제작부","",2],["홈페이지 3종",6,8,0,7,true,"메인, 썸네일, 롤페이지 정비","디자인팀","3",3],["판촉사",6,8,0,8,true,"썸네일, 롤페이지","디자인팀","3",3],["데이터",1,1,0,10,true,"2026데이터 정리","디자인팀","",3],["가이드",3,6,0,11,true,"캘린더 / 다이어리 / 아카이브 칼선 수정 및 정리","디자인팀","",3],["재승ON 시스템 구축",1,6,2,19,true,"주문·발주·검수·출고 관리 및 전환 시험","전 부서","",3],["사옥 이전",3,3,2,21,true,"PC·NAS·프린터 연결 및 시험 출력, 2번 회의실 월 디자인","전 부서","",3],["서울인쇄대상 준비",4,7,0,29,true,"공고·자격 확인 및 인쇄 견본 선정 (접수일 미정)","디자인팀","",3],["인쇄 및 후가공 교육 운영",4,7,0,30,true,"제작부 협업 · 인쇄 교정, 박·형압, 도무송·제본 실습 및 검수","디자인팀","",3],["SNS 운영",1,12,0,31,true,"기업·소비자 콘텐츠 기획, 게시 및 성과 점검","디자인팀","",3,0,0,"new"],["디자인 운영",1,12,0,32,true,"브랜드 소재·촬영·편집·검수 및 원본 관리","디자인팀","",3,0,0,"new"],["디자인 입찰 관리",3,12,0,33,true,"공고 탐색·참가 자격 검토·제안서 및 시안 제작","디자인팀","",3,0,0,"new"]],"on":["NAS 기존 발주서와 주문 항목 대조","품목·수량 검증과 승인본 관리 설계","이전 후 접속 및 부서별 권한 확인","발주 보류·변경 전달·납기·미수 검증","품목 검수·외주 입고·세트 포장 시험","자료 이관 대조·동시 수정·복원 시험","달력·다이어리·키트 분할출고 모의 운영","통과 조건 충족 시 단독 운영 전환"],"notes":["기본 오더 일정 제외","3월까지 디자인팀 충원 대리,주임급 1명 / 신입 2명","중국(원저우) 내지업체 1곳 추가 방문예정","실크인쇄(곡면인쇄가능) 업체 방문"],"memo":["","","","","","","","시즌시작","기본 오더 일정 제외","기본 오더 일정 제외","기본 오더 일정 제외","기본 오더 일정 제외"],"awards2027":true,"training2027":true,"roomWall2027":true,"ops":[{"biz":"신입사원 웰컴키트 예산별 구성","consumer":"새해 주간 계획 작성법","design":"채널별 표지·자막 틀 제작, 요청서 통일","bid":"소식지·사보 공고별 자격 검토","prep":"지역·실적·직접생산 증명과 접수 방식 대조","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"대학 오리엔테이션 키트","consumer":"새 학기 플래너 활용법","design":"조립 영상 촬영, 키트 구성도와 견적 안내 제작","bid":"대학·교육기관 납품 사례 정리","prep":"학교용 키트 사진과 수량별 구성표 확보","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"아카이브 패키지 개봉 순서","consumer":"책상 위 달력 배치 아이디어","design":"패키지 전개도와 개봉 사진 제작, 원본 정리","bid":"입찰 제안서 공통 양식 제작","prep":"회사 소개·인력·제작 공정·검수 체계 정리","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"같은 도안의 용지별 발색 비교","consumer":"펜 종류별 비침 테스트","design":"인쇄 교육과 연계해 색상 견본 촬영·보정","bid":"홍보물·브로슈어 공고 검토","prep":"편집 견본과 인쇄 사양별 원가표 준비","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"금박·형압 로고 적용 사례","consumer":"표지 질감과 밴드 조합","design":"후가공 접사와 로고 위치 안내 제작","bid":"2028년 달력·수첩 발주처 조사","prep":"전년 공고와 납품 규격, 예상 발주 시기 정리","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"탁상·벽걸이 달력 사양 비교","consumer":"탁상달력 조립과 활용법","design":"달력 규격표 제작, 8~9월 게시물 미리 촬영","bid":"달력·수첩 입찰용 견본 준비","prep":"월판·표지·삼각대 시안과 제본 견본 검수","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"기업용 다이어리 제작 절차","consumer":"내지 구성과 판형 비교","design":"10~12월 영상 편집, 시즌 예약분 검수","bid":"시즌 제안서·제작 여력 점검","prep":"인쇄·제본 단가와 수량별 납기 확인","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"2028년 기성 달력 주문 안내","consumer":"책상 크기에 맞는 달력 고르기","design":"예약분 게시용 썸네일과 문의 배너 갱신","bid":"캘린더 공고별 참여 결정","prep":"필수 자격 확인 후 맞춤 시안과 견적 작성","b2b":2,"b2c":1,"posted":0,"leads":0},{"biz":"기업 다이어리 로고 인쇄 방식","consumer":"내지 넘김과 필기감","design":"다이어리 상세컷 재편집, 사양표 대조","bid":"다이어리·수첩 제안서 제출 준비","prep":"표지 소재와 내지 규격, 견본 제출일 확인","b2b":2,"b2c":1,"posted":0,"leads":0},{"biz":"달력 교정과 인쇄 검수 절차","consumer":"월간 목표 기록법","design":"교정 전후 비교 카드와 납기 안내 점검","bid":"달력·다이어리 집중 대응","prep":"등록·투찰·방문 제출 기한과 접수증 확인","b2b":2,"b2c":1,"posted":0,"leads":0},{"biz":"연말 기념품 포장과 출고","consumer":"선물용 다이어리 조합","design":"납품 사진 속 고객 정보 가리기, 포장 영상 편집","bid":"낙찰 건 제작 인계·재공고 확인","prep":"승인 사양과 수량, 납품 장소를 제작부에 전달","b2b":2,"b2c":1,"posted":0,"leads":0},{"biz":"올해의 기업 제작 사례","consumer":"2028년 다이어리 첫 장 쓰기","design":"반응 우수작 정리, 다음 해 템플릿 개선","bid":"연간 입찰 결과 분석","prep":"참여·낙찰 건수, 미선정 사유와 개선점 기록","b2b":2,"b2c":1,"posted":0,"leads":0}],"operations2027":true}</script><script>
+</style><style>#bidplan .planBanner{grid-template-columns:repeat(4,minmax(0,1fr))}#bidplan .planBanner small{overflow-wrap:anywhere}@media screen and (max-width:1050px){#bidplan .planBanner{grid-template-columns:repeat(2,minmax(0,1fr))}}@media screen and (max-width:550px){#bidplan .planBanner{grid-template-columns:1fr}}@media print{#bidplan .datesTitle{break-before:page}#bidDeadlines tr{break-inside:avoid}#bidplan .planBanner small{font-size:10px}#bidplan .planBanner>div{padding:6px}#bidplan .planGrid td{padding:4px 5px}}</style><script id="data" type="application/json">{"tasks":[["포트폴리오 캘린더",1,3,0,2,true,"촬영, 보정, 썸네일, 롤페이지","디자인팀","1",0],["캘린더",2,6,0,5,true,"월판. 그림판, 벽걸이 9종*8종","디자인팀","2",0],["캘린더",2,6,0,6,true,"기존기성 및 신규 기성 각1종","디자인팀","2",0],["캘린더 생산",6,8,1,16,true,"기성삼각대, 캘린더 생산","제작부","",0],["CA 디자인 공모전",2,5,0,27,true,"고객용 달력 선정·영문 설명·5/7 정규 마감","디자인팀","",0],["포트폴리오 아카이브",1,3,0,0,true,"촬영, 보정, 썸네일, 롤페이지","디자인팀","1",1],["신제품",1,3,0,12,true,"아카이브 신제품 리서치 및 업로드*중국(디자인팀+영업팀)","디자인팀","",1],["D&AD 패키지 공모전",1,4,0,28,true,"웰컴키트 검토·4/7 결제 기한·4/14 제출·실물 4/21 도착","디자인팀","",1],["포트폴리오 다이어리",1,3,0,1,true,"촬영, 보정, 썸네일, 롤페이지","디자인팀","1",2],["기성다이어리",2,5,0,3,true,"24종 월판 2028교체","디자인팀","2",2],["기성다이어리",6,8,0,4,true,"촬영, 보정, 썸네일, 롤페이지","디자인팀","",2],["카다로그",7,8,0,9,true,"다이어리","디자인팀","",2],["다이어리 생산",5,7,1,14,true,"25절 / 32절 기성다이어리","제작부","",2],["홈페이지 3종",6,8,0,7,true,"메인, 썸네일, 롤페이지 정비","디자인팀","3",3],["판촉사",6,8,0,8,true,"썸네일, 롤페이지","디자인팀","3",3],["데이터",1,1,0,10,true,"2026데이터 정리","디자인팀","",3],["가이드",3,6,0,11,true,"캘린더 / 다이어리 / 아카이브 칼선 수정 및 정리","디자인팀","",3],["재승ON 시스템 구축",1,6,2,19,true,"주문·발주·검수·출고 관리 및 전환 시험","전 부서","",3],["사옥 이전",3,3,2,21,true,"PC·NAS·프린터 연결 및 시험 출력, 2번 회의실 월 디자인","전 부서","",3],["서울인쇄대상 준비",4,7,0,29,true,"공고·자격 확인 및 인쇄 견본 선정 (접수일 미정)","디자인팀","",3],["인쇄 및 후가공 교육 운영",4,7,0,30,true,"제작부 협업 · 인쇄 교정, 박·형압, 도무송·제본 실습 및 검수","디자인팀","",3],["SNS 운영",1,12,0,31,true,"기업·소비자 콘텐츠 기획, 게시 및 성과 점검","디자인팀","",3,0,0,"new"],["디자인 운영",1,12,0,32,true,"브랜드 소재·촬영·편집·검수 및 원본 관리","디자인팀","",3,0,0,"new"],["디자인 입찰 관리",1,12,0,33,true,"공고 탐색·참가 자격 검토·제안서 및 시안 제작","디자인팀","",3,0,0,"new"]],"on":["NAS 기존 발주서와 주문 항목 대조","품목·수량 검증과 승인본 관리 설계","이전 후 접속 및 부서별 권한 확인","발주 보류·변경 전달·납기·미수 검증","품목 검수·외주 입고·세트 포장 시험","자료 이관 대조·동시 수정·복원 시험","달력·다이어리·키트 분할출고 모의 운영","통과 조건 충족 시 단독 운영 전환"],"notes":["기본 오더 일정 제외","3월까지 디자인팀 충원 대리,주임급 1명 / 신입 2명","중국(원저우) 내지업체 1곳 추가 방문예정","실크인쇄(곡면인쇄가능) 업체 방문"],"memo":["","","","","","","","시즌시작","기본 오더 일정 제외","기본 오더 일정 제외","기본 오더 일정 제외","기본 오더 일정 제외"],"awards2027":true,"training2027":true,"roomWall2027":true,"ops":[{"biz":"신입사원 웰컴키트 예산별 구성","consumer":"새해 주간 계획 작성법","design":"채널별 표지·자막 틀 제작, 요청서 통일","bid":"소식지·사보 공고별 자격 검토","prep":"지역·실적·직접생산 증명과 접수 방식 대조","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"대학 오리엔테이션 키트","consumer":"새 학기 플래너 활용법","design":"조립 영상 촬영, 키트 구성도와 견적 안내 제작","bid":"대학·교육기관 납품 사례 정리","prep":"학교용 키트 사진과 수량별 구성표 확보","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"아카이브 패키지 개봉 순서","consumer":"책상 위 달력 배치 아이디어","design":"패키지 전개도와 개봉 사진 제작, 원본 정리","bid":"입찰 제안서 공통 양식 제작","prep":"회사 소개·인력·제작 공정·검수 체계 정리","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"같은 도안의 용지별 발색 비교","consumer":"펜 종류별 비침 테스트","design":"인쇄 교육과 연계해 색상 견본 촬영·보정","bid":"홍보물·브로슈어 공고 검토","prep":"편집 견본과 인쇄 사양별 원가표 준비","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"금박·형압 로고 적용 사례","consumer":"표지 질감과 밴드 조합","design":"후가공 접사와 로고 위치 안내 제작","bid":"2028년 달력·수첩 발주처 조사","prep":"전년 공고와 납품 규격, 예상 발주 시기 정리","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"탁상·벽걸이 달력 사양 비교","consumer":"탁상달력 조립과 활용법","design":"달력 규격표 제작, 8~9월 게시물 미리 촬영","bid":"달력·수첩 입찰용 견본 준비","prep":"월판·표지·삼각대 시안과 제본 견본 검수","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"기업용 다이어리 제작 절차","consumer":"내지 구성과 판형 비교","design":"10~12월 영상 편집, 시즌 예약분 검수","bid":"시즌 제안서·제작 여력 점검","prep":"인쇄·제본 단가와 수량별 납기 확인","b2b":3,"b2c":1,"posted":0,"leads":0},{"biz":"2028년 기성 달력 주문 안내","consumer":"책상 크기에 맞는 달력 고르기","design":"예약분 게시용 썸네일과 문의 배너 갱신","bid":"캘린더 공고별 참여 결정","prep":"필수 자격 확인 후 맞춤 시안과 견적 작성","b2b":2,"b2c":1,"posted":0,"leads":0},{"biz":"기업 다이어리 로고 인쇄 방식","consumer":"내지 넘김과 필기감","design":"다이어리 상세컷 재편집, 사양표 대조","bid":"다이어리·수첩 제안서 제출 준비","prep":"표지 소재와 내지 규격, 견본 제출일 확인","b2b":2,"b2c":1,"posted":0,"leads":0},{"biz":"달력 교정과 인쇄 검수 절차","consumer":"월간 목표 기록법","design":"교정 전후 비교 카드와 납기 안내 점검","bid":"달력·다이어리 집중 대응","prep":"등록·투찰·방문 제출 기한과 접수증 확인","b2b":2,"b2c":1,"posted":0,"leads":0},{"biz":"연말 기념품 포장과 출고","consumer":"선물용 다이어리 조합","design":"납품 사진 속 고객 정보 가리기, 포장 영상 편집","bid":"낙찰 건 제작 인계·재공고 확인","prep":"승인 사양과 수량, 납품 장소를 제작부에 전달","b2b":2,"b2c":1,"posted":0,"leads":0},{"biz":"올해의 기업 제작 사례","consumer":"2028년 다이어리 첫 장 쓰기","design":"반응 우수작 정리, 다음 해 템플릿 개선","bid":"연간 입찰 결과 분석","prep":"참여·낙찰 건수, 미선정 사유와 개선점 기록","b2b":2,"b2c":1,"posted":0,"leads":0}],"operations2027":true,"bidFullYear":true}</script><script>
 const d=JSON.parse(document.querySelector('#data').textContent),hist=[],colors=['#00796f','#3164ab','#b84a22','#7046a0'],main=document.querySelector('main'),msg=document.querySelector('#state')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const storeKey='plan2027:'+location.pathname
@@ -164,20 +164,21 @@ if(!prev.operations2027){
 }
 Object.assign(d,prev);d.awards2027=true;d.training2027=true;d.operations2027=true
 const priorBid=d.tasks.find(t=>t[4]===33)
-const adjustBid=priorBid&&priorBid[1]<3
-if(adjustBid){priorBid[1]=3;priorBid[2]=Math.max(3,priorBid[2])}
+const adjustBid=!prev.bidFullYear&&priorBid&&priorBid[1]===3&&priorBid[2]===12
+if(adjustBid)priorBid[1]=1
+d.bidFullYear=true
 const moveTask=d.tasks.find(t=>t[4]===21)
 if(!prev.roomWall2027&&moveTask&&!/(2번회의실|회의실2번|제2회의실).*월디자인/.test(moveTask[6].replace(/\s/g,'')))moveTask[6]=[moveTask[6],'2번 회의실 월 디자인'].filter(Boolean).join(', ')
 d.roomWall2027=true
-if((!prev.roomWall2027||!prev.operations2027||adjustBid)&&!added.length)persist()
+if((!prev.roomWall2027||!prev.operations2027||!prev.bidFullYear)&&!added.length)persist()
 if(added.length){d.tasks.push(...added);d.tasks.sort((a,b)=>a[9]-b[9]);persist();if(!msg.textContent.includes('저장 필요'))msg.textContent='기존 수정본에 신규 일정을 반영했습니다'}
 else msg.textContent='이 브라우저의 수정본을 불러왔습니다'}}catch{}
 function persist(){if(!online)return;try{localStorage.setItem(storeKey,JSON.stringify(d));msg.textContent='이 브라우저에 저장됨 · 다른 기기와 동기화되지 않음'}catch{msg.textContent='저장 필요 · 수정본 저장을 눌러주세요'}}
 function track(){queueMicrotask(persist);hist.push(JSON.stringify(d));if(hist.length>80)hist.shift();msg.textContent='저장 전 변경 있음'}
 function undo(){if(hist.length){queueMicrotask(persist);Object.assign(d,JSON.parse(hist.pop()));draw();msg.textContent='실행 취소됨 · 수정본 저장 필요'}}
 function edit(key,i,j){let v=j==null?d[key][i]:d[key][i][j];return '<div contenteditable="plaintext-only" data-path="'+[key,i,j].join('/')+'">'+esc(v)+'</div>'}
-function options(i,j){return '<select aria-label="'+(i+1)+'번 업무 '+(j===1?'시작월':'종료월')+'" onchange="setMonth('+i+','+j+',+this.value)">'+Array.from({length:12},(_,n)=>'<option value="'+(n+1)+'" '+(d.tasks[i][4]===33&&n<2?'disabled ':'')+(d.tasks[i][j]===n+1?'selected':'')+'>'+(n+1)+'월</option>').join('')+'</select>'}
-function setMonth(i,j,x){let t=d.tasks[i];if(t[4]===33&&x<3)return;track();t[j]=x;if(t[1]>t[2])t[3-j]=x;draw()}
+function options(i,j){return '<select aria-label="'+(i+1)+'번 업무 '+(j===1?'시작월':'종료월')+'" onchange="setMonth('+i+','+j+',+this.value)">'+Array.from({length:12},(_,n)=>'<option value="'+(n+1)+'" '+(d.tasks[i][j]===n+1?'selected':'')+'>'+(n+1)+'월</option>').join('')+'</select>'}
+function setMonth(i,j,x){let t=d.tasks[i];track();t[j]=x;if(t[1]>t[2])t[3-j]=x;draw()}
 function drag(e,i){
  if(!e.isPrimary||e.button!==0)return
  document.activeElement.blur();e.preventDefault()
@@ -188,9 +189,9 @@ function drag(e,i){
  el.onpointermove=f=>{
  const dx=f.clientX-x,step=Math.round(dx/w)
  if(Math.abs(dx)>4)moved=true
- if(mode==='start')a=Math.max(t[4]===33?3:1,Math.min(right,left+step))
+ if(mode==='start')a=Math.max(1,Math.min(right,left+step))
  else if(mode==='end')b=Math.min(12,Math.max(left,right+step))
- else{a=Math.max(t[4]===33?3:1,Math.min(12-right+left,left+step));b=a+right-left}
+ else{a=Math.max(1,Math.min(12-right+left,left+step));b=a+right-left}
  el.style.gridColumn=a+' / span '+(b-a+1);el.textContent=period(a,b)
  }
  el.onpointerup=()=>{if(a!==left||b!==right){track();t[1]=a;t[2]=b;draw()}else if(!moved)editor(i)}
@@ -205,7 +206,7 @@ function editor(i=-1){
  document.activeElement.blur();sel=i;let t=d.tasks[i]||['',1,1,2,-1,true,'','','']
  f.taskKind.value=isNew(t)?'new':'fixed';f.category.selectedIndex=t[9]??3;f.titleText.value=t[0];f.desc.value=t[6];f.dept.value=t[7];f.rank.value=t[8];f.linked.checked=t[5];f.percent.value=rate(t)
  for(let key of ['start','end'])f[key].innerHTML=Array.from({length:12},(_,n)=>'<option value="'+(n+1)+'">'+(n+1)+'월</option>').join('')
- if(t[4]===33)for(const menu of [f.start,f.end])for(const opt of menu.options)opt.disabled=+opt.value<3
+
  f.start.value=t[1];f.end.value=t[2];f.end.disabled=false;f.end.onchange=()=>{if(+f.end.value<+f.start.value)f.start.value=f.end.value}
  f.start.onchange=()=>{if(+f.end.value<+f.start.value)f.end.value=f.start.value};panel.showModal();f.titleText.focus()
 }
@@ -328,16 +329,16 @@ function awardGuide(){
  return '<article style="--tone:'+color+'"><b>'+esc(t?cats[t[9]]:cat)+'　/　'+type+'</b><h2>'+esc(name)+'</h2><strong>'+date+'</strong><dl><dt>사내 준비</dt><dd>'+(t?period(t[1],t[2])+' · '+esc(t[7]||'담당 미정')+badge(t)+' <button class="screen" onclick="editor('+i+')">일정 수정</button>':'연간표 미등록')+'</dd><dt>추천 출품작</dt><dd>'+idea+'</dd><dt>출품 조건</dt><dd>'+rule+'</dd><dt>준비 순서</dt><dd>'+steps+'</dd></dl><footer>'+links.replaceAll('<a ','<a target="_blank" rel="noopener" ')+'</footer></article>'
  }).join('')+'</div><aside>출품 전 확인　｜　고객사 공개 동의 · 이미지와 서체 사용권 · 출품비 및 배송비 승인 · 접수증 보관</aside></section>'
 }
-const bidUrl='https://zojaryong-tech.github.io/jaeseung-design-plan/bids.html?v=bid27'
+const bidUrl='https://zojaryong-tech.github.io/jaeseung-design-plan/bids.html?v=full2027'
 const bidKey='jaeseung.bids.2027.v1'
 
 // Published notices are read-only. Only workflow fields and manual entries live in this browser.
 const BidFeed=(()=>{
  const cacheKey='jaeseung.bids.public.2027.v1'
  const stamp=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'Z'))&&new Date(v+'Z').toISOString().slice(0,16)===v
- const eligible=b=>b&&stamp(b.due)&&b.due>='2027-03-01T00:00'&&b.due<'2028-01-01T00:00'
+ const eligible=b=>b&&stamp(b.due)&&b.due>='2027-01-01T00:00'&&b.due<'2028-01-01T00:00'
  const code=b=>String(b.code||'').trim().toUpperCase()
- const valid=data=>data&&data.version===1&&stamp(data.checked+'T00:00')&&Array.isArray(data.notices)&&Array.isArray(data.withdrawn)&&data.withdrawn.every(c=>typeof c==='string')&&data.notices.every(b=>b&&typeof b.code==='string'&&code(b)&&typeof b.agency==='string'&&b.agency.trim()&&typeof b.subject==='string'&&b.subject.trim()&&stamp(b.due)&&(!b.reg||stamp(b.reg))&&/^https:\/\/[^\s<>"']+$/i.test(b.url)&&['공고','정정','취소'].includes(b.state)&&['배정예산','기초금액','추정가격'].includes(b.basis)&&(b.amount===''||Number.isSafeInteger(b.amount)&&b.amount>=0)&&['rules','note','sales','design','production','admin'].every(k=>typeof b[k]==='string'))&&new Set(data.notices.map(code)).size===data.notices.length
+ const valid=data=>data&&data.version===1&&stamp(data.checked+'T00:00')&&Array.isArray(data.notices)&&Array.isArray(data.withdrawn)&&data.withdrawn.every(c=>typeof c==='string')&&data.notices.every(b=>b&&typeof b.code==='string'&&code(b)&&typeof b.agency==='string'&&b.agency.trim()&&typeof b.subject==='string'&&b.subject.trim()&&stamp(b.due)&&(!b.reg||stamp(b.reg))&&/^https:\/\/[^\s<>"']+$/i.test(b.url)&&['공고','정정','취소'].includes(b.state)&&['배정예산','기초금액','추정가격','사업예산','사업예산안','용역예정금액','사업예산 한도'].includes(b.basis)&&(b.amount===''||Number.isSafeInteger(b.amount)&&b.amount>=0)&&['scope','how'].every(k=>b[k]==null||typeof b[k]==='string')&&['rules','note','sales','design','production','admin'].every(k=>typeof b[k]==='string'))&&new Set(data.notices.map(code)).size===data.notices.length
  let feed=null,loading=false,error=false
  try{const cached=JSON.parse(localStorage.getItem(cacheKey));if(valid(cached))feed=cached}catch{}
  function message(){
@@ -352,7 +353,7 @@ const BidFeed=(()=>{
  if(localRow.hidden==='yes'||withdrawn.has(code(localRow)))return
  let row={...localRow,_i:index,_auto:!!remote}
  if(remote){
- for(const key of ['code','subject','agency','reg','due','url','basis','amount','rules','note','state','sales','design','production','admin'])row[key]=remote[key]??''
+ for(const key of ['code','subject','agency','reg','due','url','basis','amount','rules','note','scope','how','state','sales','design','production','admin'])row[key]=remote[key]??''
  row.phase=remote.state==='취소'?'공고 취소':(localRow.phase||'자격 검토')
  row.pct=localRow.pct||0
  }
@@ -402,9 +403,9 @@ function deadlineBlock(){
  const arr=readDeadlines()
  if(!arr)return '<p>공고별 최신 일정과 부서별 진행 상태는 온라인 입찰 관리에서 확인하세요.</p>'
  const status='<p class="smallNote">'+esc(BidFeed.message())+'　·　공고 '+arr.length+'건　·　<a href="'+bidUrl+'">공고별 부서 준비사항 확인 ↗</a></p>'
- if(!arr.length)return status+'<p>'+(BidFeed.ready()?'현재 표시할 3~12월 제출 마감 공고가 없습니다.':'자동 조사 자료가 아직 확인되지 않았습니다.')+'</p>'
- const date=v=>v?esc(String(v).replace(/^2027-/,'').replace('T',' ')):'미입력'
- return status+buildTable(['발주기관','공고명','참가 등록 마감','입찰서 제출 마감','진행 상태'],arr.map(b=>[esc(b.agency),esc(b.subject),date(b.reg),date(b.due),esc(b.phase)+' · '+esc(b.pct)+'%']),['','','due','due',''])
+ if(!arr.length)return status+'<p>'+(BidFeed.ready()?'현재 표시할 1~12월 제출 마감 공고가 없습니다.':'자동 조사 자료가 아직 확인되지 않았습니다.')+'</p>'
+ const date=v=>v?esc(String(v).replace(/^2027-/,'').replace('T',' ')):'—'
+ return status+buildTable(['발주기관','공고명','참가 등록 마감','입찰서 제출 마감','진행 상태'],arr.map(b=>[esc(b.agency),'<a href="'+bidUrl+'&amp;bid='+encodeURIComponent(b.code||b.subject)+'">'+esc(b.subject)+'</a>',date(b.reg),date(b.due),esc(b.phase)+' · '+esc(b.pct)+'%']),['','','due','due',''])
 }
 function refreshDeadlines(){
  const block=document.getElementById('bidDeadlines')
@@ -445,15 +446,15 @@ function snsPage(){
  '<aside><b>매월 운영</b>　1주차 영업팀과 주제·공개 범위 확정 → 2주차 디자인팀 촬영·편집 → 3주차 팀장 검수 후 웹 담당 게시 → 4주차 조회·저장·문의 분석<br><b>디자인 관리</b>　작업 요청서에 용도·규격·마감일을 적고, 최종 승인본과 편집 원본을 월별로 나누어 보관합니다.<br><b>성수기 대응</b>　6~7월에 미리 촬영하고 8~12월에는 납기·가격·재고를 재확인합니다. 고객사 공개 동의와 서체·이미지 사용권을 확인한 뒤 게시합니다.</aside></section>'
 }
 function bidPage(){
- const header=planHeader(8,'bidplan','디자인 입찰 연간계획','2027년 3~12월 입찰서 제출 마감 기준입니다. 캘린더·다이어리·웰컴키트·편집 인쇄물을 중심으로 공고를 조사합니다.',[33])
+ const header=planHeader(8,'bidplan','디자인 입찰 연간계획','2027년 1~12월 입찰서 제출 마감 기준입니다. 캘린더·다이어리·웰컴키트·편집 인쇄물을 중심으로 공고를 조사합니다.',[33])
  const phases=['기반 정비','제안 준비','시즌 대응','납품·결산']
- const body=d.ops.slice(2).map((r,n)=>{
- const m=n+3,on=inPlan(33,m)
- return [m+'월',on?phases[m===3?0:m<=7?1:m<=10?2:3]:'기간 외',on?esc(r.bid):'—',on?esc(r.prep):'—',editMonth(m,true)]
+ const body=d.ops.map((r,n)=>{
+ const m=n+1,on=inPlan(33,m)
+ return [m+'월',on?phases[m<=3?0:m<=7?1:m<=10?2:3]:'기간 외',on?esc(r.bid):'—',on?esc(r.prep):'—',editMonth(m,true)]
  })
  return header+banner(prepTeams.map(([k,name,base,conditional])=>[name,base+'<br>요구 시 · '+conditional]))+
- buildTable(['월','추진 단계','중점 업무','준비 자료 및 확인 사항','편집'],body,['mon','phaseCol','','','edCol screen'],i=>planMonthStyle(i+2,[33]))+
- '<h2>입찰 공고 마감 일정　<small>2027년 3~12월 · 한국시간</small></h2><div id="bidDeadlines">'+deadlineBlock()+'</div>'+
+ buildTable(['월','추진 단계','중점 업무','준비 자료 및 확인 사항','편집'],body,['mon','phaseCol','','','edCol screen'],i=>planMonthStyle(i,[33]))+
+ '<h2 class="datesTitle">입찰 공고 마감 일정　<small>2027년 1~12월 · 한국시간</small></h2><div id="bidDeadlines">'+deadlineBlock()+'</div>'+
  '<p class="smallNote">월별 중점 업무는 내부 계획입니다. 공고별 필수 서류와 제출 방법은 최신 정정 공고에서 확인하세요. 직접 입력한 공고와 준비 상태는 이 브라우저에만 저장됩니다.</p></section>'
 }
 function openPlanMonth(m,isBid){
