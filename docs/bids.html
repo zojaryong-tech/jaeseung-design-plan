@@ -32,7 +32,7 @@ article .bar h2{min-width:0}article .tag.change{background:#ffedce;color:#784504
 <div class="metrics" id="stats"></div><section class="prepIntro">
 <div class="bar"><h2>부서별 입찰 준비</h2><a href="./?v=bid27#bidplan">월별 추진 계획 보기 ↗</a></div>
 <p>참가 결정 전에는 자격·원가·납기를 확인하고, 제출 전에는 시안·증빙·견적을 대조합니다. 접수 후 영업팀이 접수증을 보관합니다.</p>
-<div id="bookTools"><small>메일 작성 후 받는 사람과 첨부를 확인하세요. 주소록은 현재 브라우저에만 저장됩니다.</small><button id="openBook">부서 주소록 <span id="bookCount"></span></button></div><div id="teamGuide" class="teamGrid"></div><div id="allSites" class="docNav"></div></section><div class="bar tools"><input type="search" id="query" aria-label="공고 검색" placeholder="공고명 · 기관 · 담당자 · 공고번호 검색"><select id="filter" aria-label="진행 단계 필터"><option value="">전체 단계</option></select><select id="sort" aria-label="정렬"><option>제출 마감순</option><option>등록 마감순</option><option>금액 높은 순</option></select><button id="reset">전체 보기</button><button id="unhide" hidden>숨긴 공고 복원</button></div>
+<div id="bookTools"><small>공용 주소를 한 번 등록하면 부서별 메일에 자동으로 입력됩니다. 주소는 이 브라우저에만 저장됩니다.</small><button id="openBook">공용 메일 설정 <span id="bookCount"></span></button></div><div id="teamGuide" class="teamGrid"></div><div id="allSites" class="docNav"></div></section><div class="bar tools"><input type="search" id="query" aria-label="공고 검색" placeholder="공고명 · 기관 · 담당자 · 공고번호 검색"><select id="filter" aria-label="진행 단계 필터"><option value="">전체 단계</option></select><select id="sort" aria-label="정렬"><option>제출 마감순</option><option>등록 마감순</option><option>금액 높은 순</option></select><button id="reset">전체 보기</button><button id="unhide" hidden>숨긴 공고 복원</button></div>
 <div id="list"></div><footer><span id="notice" role="status">변경 내용은 현재 브라우저에만 저장됩니다.</span><a href="https://www.g2b.go.kr/" target="_blank" rel="noopener">나라장터 ↗</a><button id="backup">백업 저장</button><button id="restore">백업 불러오기</button><input hidden type="file" id="file" accept=".json"></footer></main>
 <style>
 .teamGrid>div{display:flex;flex-direction:column;align-items:stretch}
@@ -50,8 +50,8 @@ article .bar h2{min-width:0}article .tag.change{background:#ffedce;color:#784504
 .rowLabel button,.pickRow button,.mailTools button{padding:4px 10px;font-size:12px}
 .mailHead{justify-content:space-between}
 .mailHead button{padding:4px 9px}
-.pickRow select{flex:1 1 220px;width:auto;min-width:0;font-size:13px}
-#mailDialog input,#mailDialog textarea,#bookText{width:100%;margin:4px 0 0;display:block}
+.pickRow small{flex:1 1 220px;width:auto;min-width:0;font-size:13px}
+#mailDialog input,#mailDialog textarea,#teamFields input{width:100%;margin:4px 0 0;display:block}
 #mailDialog input{font-size:14px}
 #mailDialog #mailTo{margin-top:6px}
 #mailDialog .mailHead select{font-weight:bold;font-size:14px}
@@ -64,30 +64,29 @@ article .bar h2{min-width:0}article .tag.change{background:#ffedce;color:#784504
 #mailDialog input[type=file]{font-size:12px;border-style:dashed}
 #mailDialog button:disabled{cursor:not-allowed}
 #mailDialog button:not(.primary){font-size:12px}
-#addressBook textarea{font:13px/1.75 'Malgun Gothic',sans-serif;white-space:pre}
+#addressBook #teamFields input{font-size:15px;min-width:0}
 #addressBook footer{margin-top:15px}
-#addressBook footer .danger{margin-right:auto}
+#addressBook footer{justify-content:flex-end}
 #bookCount{font-size:12px;font-weight:normal;color:#516978;margin-left:8px}
 #bookTools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}
 #bookTools small{flex:1 1 240px}
 @media(max-width:550px){#mailDialog,#addressBook{padding:15px}#mailDialog .mailTools{gap:5px}.mailHead h2{flex:1 1 auto;font-size:16px}.mailHead select{max-width:155px}.docNav strong{width:100%}#mailDialog input,#mailDialog textarea{font-size:16px}}
 @media print{.docNav,#bookTools,#bookCount,.teamGrid>div>.mailBtn{display:none!important}}
 </style>
-<dialog id="addressBook" aria-labelledby="bookTitle"><div class="mailHead"><h2 id="bookTitle">부서별 메일 주소록</h2><button type="button" onclick="$('addressBook').close()">닫기</button></div>
-<p class="mailInfo">현재 브라우저에만 저장됩니다. 공용 PC에서는 사용 후 주소록을 지워 주세요. 기존 주소록에서 한 줄씩 수정하거나 추가할 수 있습니다.</p>
-<label for="bookText">부서, 이름 또는 직책, 이메일 순서로 한 줄에 한 명씩 입력</label>
-<textarea id="bookText" rows="10" autocomplete="off" spellcheck="false" placeholder="영업팀, 담당자, name@example.com"></textarea>
-<small>영업팀 · 디자인팀 · 제작·생산관리팀 · 총무회계팀　/　쉼표 또는 탭으로 구분</small>
-<div class="bar" style="margin-top:10px"><button id="bookImport">주소록 파일 불러오기</button><input id="bookFile" hidden type="file" accept=".tsv,.csv,.txt"><button id="bookExport">주소록 저장 파일 받기</button></div>
-<small>불러온 주소는 위 목록에 합쳐집니다. 저장을 눌러 적용하세요.</small>
+<dialog id="addressBook" aria-labelledby="bookTitle"><div class="mailHead"><h2 id="bookTitle">부서별 공용 메일 설정</h2><button type="button" onclick="$('addressBook').close()">닫기</button></div>
+<p class="mailInfo">부서마다 공용 메일 주소 한 개를 등록하세요. 서류 요청·전달 시 해당 부서의 주소가 자동 입력됩니다. 빈칸으로 저장하면 해당 부서의 주소가 해제됩니다.</p>
+<section class="fields" id="teamFields"></section>
+<small>주소는 현재 브라우저에만 저장됩니다. 다른 PC로 옮길 때만 설정 파일을 이용하세요. 파일에 공용 주소가 포함됩니다.</small>
+<div class="bar" style="margin-top:12px"><button id="bookImport">설정 불러오기</button><input id="bookFile" hidden type="file" accept=".tsv,.csv,.txt"><button id="bookExport">설정 파일 받기</button></div>
+<div id="legacy" hidden style="margin-top:12px"><small>이전 개인 주소록은 수신처로 사용하지 않습니다.</small><button class="danger" id="eraseLegacy">이 브라우저의 이전 개인 주소록 삭제</button></div>
 <p id="bookNotice" role="status"></p>
-<footer><button id="clearBook" class="danger">이 브라우저에서 삭제</button><button id="bookSave" class="primary">주소록 저장</button></footer>
+<footer><button id="bookSave" class="primary">공용 주소 저장</button></footer>
 </dialog>
 <dialog id="mailDialog" aria-labelledby="mailTitle">
 <div class="mailHead"><h2 id="mailTitle">서류 메일</h2><select id="mailPurpose" aria-label="메일 용도"><option value="request">서류 요청</option><option value="deliver">서류 전달</option></select><button type="button" id="mailClose">닫기</button></div>
 <p class="mailInfo" id="mailInfo"></p>
-<div class="pickRow"><select id="mailPick" aria-label="부서 담당자 선택"></select><button id="mailBook">주소록 관리</button></div>
-<div class="rowLabel"><label for="mailTo">받는 사람</label><button data-copy="mailTo">주소 복사</button></div><input id="mailTo" type="text" placeholder="담당자 선택 또는 직접 입력 · 여러 명은 쉼표로 구분" autocomplete="off" spellcheck="false">
+<div class="pickRow"><small id="mailPick"></small><button id="mailBook">공용 메일 설정</button></div>
+<div class="rowLabel"><label for="mailTo">받는 사람</label><button data-copy="mailTo">주소 복사</button></div><input id="mailTo" type="text" placeholder="부서 공용 이메일 입력" autocomplete="off" spellcheck="false">
 <div class="rowLabel"><label for="mailSubject">제목</label><button data-copy="mailSubject">제목 복사</button></div><input id="mailSubject" type="text" maxlength="160" autocomplete="off">
 <div class="rowLabel"><label for="mailBody">본문</label><button data-copy="mailBody">본문 복사</button></div><textarea id="mailBody" rows="10" spellcheck="false" autocomplete="off"></textarea>
 <div class="docNav" id="mailSites"></div>
@@ -279,36 +278,52 @@ function siteLinks(indices){
 function teamMailButton(k,i=-1){
  return '<button type="button" class="mailBtn" data-dept="'+k+'" data-bid="'+i+'">'+(i===-1?'서류 요청·전달':'공고별 서류 메일')+'</button>'
 }
-const addressKey='jaeseung.dept.contacts.v1'
+const addressKey='jaeseung.dept.group.v1',oldKey='jaeseung.dept.contacts.v1'
 const alias={영업:'sales',영업팀:'sales',디자인:'design',디자인팀:'design',생산관리:'production',제작:'production',제작부:'production',생산관리팀:'production','제작·생산관리팀':'production',총무회계:'admin',총무:'admin',총무회계팀:'admin',총무팀:'admin'}
 const oneLine=v=>String(v||'').replace(/[\u0000-\u001f\u007f]+/g,' ').trim()
 const addressOK=x=>/^[a-zA-Z0-9_+.-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/.test(x)&&x.length<255&&!x.includes('..')&&!x.startsWith('.')&&!x.includes('.@')
-function parseBook(s){
- const seen=new Set(),out=[]
- let n=0
- for(const line of s.replace(/^\uFEFF/,'').split(/\r?\n/)){
- n++
+const deptName=k=>prepTeams.find(t=>t[0]===k)[1]
+let groups={},currentMail=null
+$('teamFields').innerHTML=prepTeams.map(([k,name])=>'<label>'+name+'<input type="email" id="group-'+k+'" placeholder="부서 공용 이메일" maxlength="254" spellcheck="false" autocomplete="off"></label>').join('')
+function validGroup(k,email){
+ if(!addressOK(email)||/^[+-]/.test(email))throw Error(deptName(k)+' 공용 메일 주소를 확인하세요.')
+ return email
+}
+function parseGroups(s){
+ const out={}
+ for(const [i,line] of s.replace(/^\uFEFF/,'').split(/\r?\n/).entries()){
  if(!line.trim())continue
- const cells=line.split(/[\t,]/).map(x=>x.trim())
- if(n===1&&cells[0]==='부서'&&cells[2]==='이메일')continue
- const [team,who,email]=cells
- if(cells.length!==3||!Object.hasOwn(alias,team)||!who||!addressOK(email)||/^[=+\-@]/.test(who)||/^[+\-]/.test(email))throw Error(n+'행의 부서, 이름, 이메일을 확인하세요.')
- const id=alias[team]+'/'+email.toLowerCase()
- if(!seen.has(id)){out.push({k:alias[team],who,email});seen.add(id)}
+ const cells=line.split(/[\t,]/).map(x=>x.trim()),[name,email]=cells
+ if(!i&&name==='부서'&&email==='공용 이메일')continue
+ if(cells.length!==2||!Object.hasOwn(alias,name))throw Error((i+1)+'행을 확인하세요. 부서와 공용 이메일 두 열만 불러올 수 있습니다.')
+ const k=alias[name]
+ if(out[k])throw Error(name+' 주소가 2개 이상입니다. 한 부서당 한 줄만 입력하세요.')
+ out[k]=validGroup(k,email)
  }
  return out
 }
-const deptName=k=>prepTeams.find(t=>t[0]===k)[1]
-const bookString=list=>list.map(t=>[deptName(t.k),t.who,t.email].join('\t')).join('\r\n')
-let people=[],currentMail=null
-try{people=parseBook(localStorage.getItem(addressKey)||'')}catch{}
-function addressCount(){
- $('bookCount').textContent=people.length?'등록 '+people.length+'명':'주소 미등록'
+const groupText=obj=>prepTeams.filter(([k])=>obj[k]).map(([k,name])=>name+'\t'+obj[k]).join('\r\n')
+function loadGroups(){
+ try{groups=parseGroups(localStorage.getItem(addressKey)||'')}catch{groups={}}
+ $('bookCount').textContent=Object.keys(groups).length+' / 4개 부서'
 }
+loadGroups()
+window.addEventListener('storage',e=>{if(e.key===addressKey||e.key===null){
+ loadGroups()
+ if($('mailDialog').open)$('mailNote').textContent='다른 창에서 주소를 변경했습니다. 받는 사람을 다시 확인하세요.'
+}})
 function openDirectory(){
- $('bookText').value=bookString(people)
+ loadGroups()
+ for(const [k] of prepTeams)$('group-'+k).value=groups[k]||''
  $('bookNotice').textContent=''
+ $('legacy').hidden=true
+ try{$('legacy').hidden=!localStorage.getItem(oldKey)}catch{}
  $('addressBook').showModal()
+ if(currentMail)$('group-'+currentMail.k).focus()
+}
+$('eraseLegacy').onclick=()=>{
+ try{localStorage.removeItem(oldKey);$('legacy').hidden=true;$('bookNotice').textContent='이 브라우저에서 이전 개인 주소록을 삭제했습니다.'}
+ catch{$('bookNotice').textContent='이전 주소록을 삭제하지 못했습니다.'}
 }
 $('openBook').onclick=$('mailBook').onclick=openDirectory
 $('bookImport').onclick=()=>$('bookFile').click()
@@ -317,10 +332,11 @@ $('bookFile').onchange=async e=>{
  if(!file)return
  e.target.value=''
  try{
- if(file.size>512000)throw Error('부서, 이름, 이메일만 있는 500KB 이하의 텍스트 파일을 선택하세요.')
- const list=parseBook([$('bookText').value,bookString(parseBook(await file.text()))].filter(Boolean).join('\n'))
- $('bookText').value=bookString(list)
- $('bookNotice').textContent='중복 제외 '+list.length+'명 · 저장을 눌러 적용하세요.'
+ if(file.size>16384)throw Error('부서와 공용 이메일이 있는 설정 파일을 선택하세요.')
+ const list=parseGroups(await file.text()),count=Object.keys(list).length
+ if(!count)throw Error('가져올 주소가 없습니다.')
+ for(const [k,email] of Object.entries(list))$('group-'+k).value=email
+ $('bookNotice').textContent=count+'개 부서를 불러왔습니다. 확인 후 공용 주소 저장을 누르세요.'
  }catch(err){$('bookNotice').textContent=err.message}
 }
 function downloadLocal(blob,name){
@@ -329,37 +345,30 @@ function downloadLocal(blob,name){
  setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
 $('bookExport').onclick=()=>{
- if(!people.length){$('bookNotice').textContent='저장한 주소가 없습니다.';return}
- downloadLocal(new Blob(['\uFEFF'+bookString(people)],{type:'text/tab-separated-values;charset=utf-8'}),'입찰_부서주소록.tsv')
-}
-function storeBook(list){
- localStorage.setItem(addressKey,bookString(list))
- people=list;addressCount()
- if($('mailDialog').open)fillPeople()
- $('addressBook').close()
+ if(!Object.keys(groups).length){$('bookNotice').textContent='먼저 공용 주소를 저장하세요.';return}
+ downloadLocal(new Blob(['\uFEFF부서\t공용 이메일\r\n'+groupText(groups)],{type:'text/tab-separated-values;charset=utf-8'}),'입찰_부서공용메일.tsv')
 }
 $('bookSave').onclick=()=>{
- try{const list=parseBook($('bookText').value);if(!list.length)throw Error('저장할 주소를 입력하세요.');storeBook(list)}
- catch(err){$('bookNotice').textContent=err.message}
-}
-$('clearBook').onclick=()=>{
- if(confirm('이 브라우저의 부서 메일 주소록을 삭제할까요?')){
- try{storeBook([]);$('mailTo').value=''}catch{$('bookNotice').textContent='주소록을 지우지 못했습니다.'}
+ try{
+ const next={}
+ for(const [k] of prepTeams){
+ const mail=$('group-'+k).value.trim()
+ if(mail)next[k]=validGroup(k,mail)
  }
+ if(Object.keys(next).length)localStorage.setItem(addressKey,groupText(next))
+ else localStorage.removeItem(addressKey)
+ loadGroups()
+ if($('mailDialog').open)fillGroup()
+ $('addressBook').close()
+ }catch(err){$('bookNotice').textContent=err.message}
 }
-$('addressBook').onclose=()=>{$('bookText').value=''}
-function fillPeople(){
- const list=people.filter(t=>t.k===currentMail.k),sel=$('mailPick')
- sel.replaceChildren(new Option(deptName(currentMail.k)+' · '+(list.length?list.length+'명 중 선택':'직접 입력 또는 주소 등록'),''))
- list.forEach(t=>sel.add(new Option(t.who+' 〈'+t.email+'〉',t.email)))
+$('addressBook').onclose=()=>{for(const [k] of prepTeams)$('group-'+k).value=''}
+function fillGroup(){
+ const address=groups[currentMail.k]||''
+ $('mailTo').value=address
+ $('mailPick').textContent=address?deptName(currentMail.k)+' 공용 주소 자동 입력':'공용 주소 미등록 · 공용 메일 설정에서 등록하세요.'
 }
-$('mailPick').onchange=e=>{
- if(!e.target.value)return
- const list=$('mailTo').value.split(/[,;]/).map(v=>v.trim()).filter(Boolean)
- if(!list.some(a=>a.toLowerCase()===e.target.value.toLowerCase()))list.push(e.target.value)
- $('mailTo').value=list.join(', ')
- e.target.selectedIndex=0
-}
+$('mailTo').oninput=()=>{$('mailPick').textContent=$('mailTo').value.trim()&&$('mailTo').value.trim()===groups[currentMail.k]?'부서 공용 주소 사용':'이번 메일에만 적용되는 수신 주소입니다.'}
 const teamDocs={
  sales:'참가 가능 여부, 등록·제안·투찰 일정표, 견적서 및 납기 검토 자료',
  design:'규격별 디자인 시안, 유사 제작 포트폴리오, 제안서 편집본 및 교정 확인 내역',
@@ -404,7 +413,7 @@ function mailFor(k,i){
  $('mailInfo').textContent=b?oneLine(b.agency)+' · '+oneLine(b.subject):'공통 서류 양식입니다. 공고 카드에서 열면 공고명과 마감일이 자동으로 들어갑니다.'
  $('mailPurpose').value='request';$('mailFiles').value='';$('mailTo').value='';$('mailNote').textContent=''
  $('mailSites').innerHTML='<strong>관련 사이트</strong>'+siteLinks(siteMap[k])
- fillPeople();templates();fileChange();$('mailDialog').showModal()
+ loadGroups();fillGroup();templates();fileChange();$('mailDialog').showModal()
 }
 $('mailClose').onclick=()=>$('mailDialog').close()
 $('mailDialog').onclose=()=>{
@@ -422,7 +431,6 @@ document.addEventListener('click',async e=>{
  catch{field.focus();field.select();$('mailNote').textContent='선택한 내용을 Ctrl+C로 복사하세요.'}
  }
 })
-addressCount()
 $('allSites').innerHTML='<strong>입찰·증명서 발급</strong>'+siteLinks(docSites.map((_,i)=>i))
 
 function fileChange(){
@@ -436,8 +444,8 @@ $('clearFiles').onclick=()=>{$('mailFiles').value='';fileChange()}
 $('mailFiles').onchange=fileChange
 function draftValues(){
  const raw=$('mailTo').value
- const to=raw.split(/[,;]/).map(a=>a.trim()).filter(Boolean)
- if(!to.length||!to.every(addressOK)||/[\r\n]/.test(raw))throw Error('수신자 이메일을 확인하세요. 여러 명은 쉼표로 구분하세요.')
+ const to=[raw.trim()]
+ if(!to.length||!to.every(addressOK)||/[\r\n]/.test(raw))throw Error('수신자 이메일을 확인하세요. 부서 공용 주소 한 개를 입력하세요.')
  const subject=oneLine($('mailSubject').value)
  const body=$('mailBody').value.replace(/\r\n?|\n/g,'\r\n')
  if(!body.trim()||!subject)throw Error('제목과 본문을 입력하세요.')
