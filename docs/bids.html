@@ -27,20 +27,8 @@ article .bar h2{min-width:0}article .tag.change{background:#ffedce;color:#784504
 @media print{.teamGrid{grid-template-columns:repeat(4,1fr)}.teamGrid>div{padding:6px}.teamGrid small,.teamGrid span,.teamGrid b{font-size:10px}.teamGrid select,.prepIntro a,.feedBar a{display:none}.teamGrid .printStatus{display:block;color:#126258;font-size:11px}.feedBar{padding:5px;font-size:11px}.prepIntro{margin:10px 0}article .teamGrid{margin:5px 0}}
 </style>
 <style>
-.reportTabs{display:flex;gap:24px;align-items:stretch;border-bottom:1px solid #cbd9e0;margin:12px 0 19px}
-.reportTabs a{display:flex;align-items:center;justify-content:center;gap:7px;color:#50697a;font-weight:bold;text-decoration:none;padding:10px 1px 11px;border-bottom:3px solid transparent;margin-bottom:-1px}
-.reportTabs a[aria-current]{color:#006e63;border-color:#008777}
-.reportTabs a:hover{color:#025449}
-.reportTabs a span{min-width:21px;padding:1px 6px;border-radius:6px;background:#dfe9ee;font:600 12px/1.6 Arial;text-align:center}
-.reportTabs a[aria-current] span{background:#006e63;color:white}
-.reportTop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.reportTop h2{margin:4px 0;font-size:22px;letter-spacing:-.8px}
-.reportTop p{margin:0;font-size:13px}
-.reportFilter{display:flex;align-items:center;gap:5px}.reportFilter input{width:230px}
-#exclusive{margin-top:15px;background:#fff5e3;padding:10px 14px;border-left:3px solid #c97d27;color:#77461c;font-size:13px}
-.reportBar{margin:18px 0 8px;font-size:13px}.reportBar span{color:#546e7c}.reportBar button{margin-left:auto;padding:5px 9px}
-#sourceList article{margin:0 0 10px;padding:0;overflow-wrap:anywhere}
-#sourceList article[open],#sourceList article:focus-within{border-color:#72b5ac}
+#list article{margin:0 0 10px;padding:0;overflow-wrap:anywhere}
+#list article[open],#list article:focus-within{border-color:#72b5ac}
 .sourceGrid{display:grid;grid-template-columns:154px minmax(0,1fr) 196px 102px;gap:16px;align-items:center;padding:17px 20px}
 .sourceGrid>div{min-width:0}
 .sourceGrid small{font-size:12px}
@@ -50,7 +38,7 @@ article .bar h2{min-width:0}article .tag.change{background:#ffedce;color:#784504
 .sourceGrid p{margin:0;font-size:13px;line-height:1.55}
 .sourceAmount{font-size:16px;letter-spacing:-.35px;padding-left:16px;border-left:1px solid #e0e9ed}
 .sourceAmount b{display:block;margin-top:3px}
-#sourceView.history .sourceAmount b{font-size:14px}
+#list.history .sourceAmount b{font-size:14px}
 .sourceActions{display:grid;gap:8px;text-align:center}
 .sourceActions button{font-size:13px;padding:7px 4px;color:#006e63;background:#f3fbf8;border-color:#c4e4db}
 .sourceActions a{font-size:12px;font-weight:700}
@@ -62,36 +50,37 @@ article .bar h2{min-width:0}article .tag.change{background:#ffedce;color:#784504
 .sourceMore .teamGrid>div{padding:11px}
 .sourceMore .teamGrid small{flex:1}
 .sourceMore .teamGrid .mailBtn{margin-top:7px}
-#sourceView .mailBtn:after{content:"↗"}
-.reportNotice{margin:14px 0 0;padding:12px 15px;background:white;border:1px solid #d5e3e6;border-radius:8px;color:#435f6e;font-size:13px}
-.reportNotice a{display:inline-block;font-weight:bold;margin-left:7px}
-#sourceView[hidden],#management[hidden],#exclusive[hidden],#sourceView .sourceMore[hidden],.reportNotice[hidden],#expandAll[hidden]{display:none}
-@media(max-width:990px){.sourceGrid{grid-template-columns:125px minmax(0,1fr) 144px 95px;gap:12px;padding:15px}.sourceAmount{padding-left:9px;font-size:14px}.reportTabs{gap:16px}}
-@media(max-width:760px){.reportTabs{gap:6px}.reportTabs a{flex:1;flex-direction:column;font-size:13px;gap:4px;text-align:center;justify-content:space-between}.reportFilter{width:100%}.reportFilter input{flex:1;width:0}.sourceGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.sourceTitle,.sourceActions{grid-column:1/-1}.sourceTitle{grid-row:2}.sourceAmount{text-align:right;border:0}.sourceActions{display:flex;align-items:center;justify-content:space-between}.sourceActions button{padding:7px 16px}.sourceMore{padding:10px 15px}.sourceMore>p{display:block}.sourceMore>p>b{display:block;margin-top:8px}.reportBar span{order:3;width:100%}.sourceGrid time{font-size:15px}.reportNotice a{margin:5px 8px 0 0}}
-@media print{.reportTabs,.reportFilter,.reportBar button,.sourceActions,.reportNotice{display:none!important}.sourceGrid{grid-template-columns:120px 1fr 180px;gap:10px;padding:9px 12px}.sourceGrid h3,.sourceGrid time,.sourceAmount b{font-size:13px}.sourceGrid p,.sourceMore>p,.sourceGrid small,.sourceStatus,.sourceGrid time span{font-size:10.5px}.sourceMore{padding:4px 12px}#sourceList article{break-inside:avoid}.reportBar{margin:9px 0}#exclusive{padding:5px;margin-top:8px;font-size:11px}}
-</style>
-<nav><b>재승그룹　/　디자인부　 ·　 2027</b><a href="./?v=bid27">연간일정표</a><a href="./?v=bid27#bidplan">입찰 연간계획</a><a href="./#awards">공모전</a><button onclick="window.print()">인쇄 / PDF</button></nav>
+#list .mailBtn:after{content:"↗"}
+
+.tools{margin-bottom:12px}#list .sourceGrid time span{font-size:12px;line-height:1.6}#list .sourceMore[hidden],#yearWarning[hidden],#showAllDetails[hidden]{display:none}
+#list .sourceGrid{grid-template-columns:171px minmax(0,1fr) 175px 111px}
+#list .sourceStatus.near{background:#ffeddd;color:#964118}
+#list .revision{color:#954116;background:#fff3e1;margin-left:4px;font-size:12px;padding:2px 6px}
+.sourceGrid time{font-size:15px}
+#list .sourceMore .bar{padding:4px 0 9px;gap:16px;font-size:13px}
+#list article footer span{margin-right:auto}
+#list .sourceAmount small:last-child{margin-top:3px}
+#yearWarning{margin:8px 0 14px;padding:10px 14px;border-left:3px solid #c97d27;color:#77461c;background:#fff5e3;font-size:13px}
+.prepIntro summary{cursor:pointer;font-weight:bold;color:#124861}
+.prepIntro summary::marker{color:#057560}
+.prepIntro[open] summary{margin-bottom:9px}
+.prepIntro[open] .bar>h2{display:none}
+.prepIntro{margin:14px 0}
+#period{min-width:94px}
+#list .sourceTitle p{white-space:normal}
+@media(max-width:990px){#list .sourceGrid{grid-template-columns:145px minmax(0,1fr) 133px 102px;gap:12px;padding:15px}.sourceAmount{padding-left:9px;font-size:14px}.reportTabs{gap:16px}}
+@media(max-width:760px){.reportTabs{gap:6px}.reportTabs a{flex:1;flex-direction:column;font-size:13px;gap:4px;text-align:center;justify-content:space-between}.reportFilter{width:100%}.reportFilter input{flex:1;width:0}#list .sourceGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.sourceTitle,.sourceActions{grid-column:1/-1}.sourceTitle{grid-row:2}.sourceAmount{text-align:right;border:0}.sourceActions{display:flex;align-items:center;justify-content:space-between}.sourceActions button{padding:7px 16px}.sourceMore{padding:10px 15px}.sourceMore>p{display:block}.sourceMore>p>b{display:block;margin-top:8px}.reportBar span{order:3;width:100%}.sourceGrid time{font-size:15px}.reportNotice a{margin:5px 8px 0 0}}
+
+@media(max-width:760px){main>.bar:first-child h1{font-size:19px}main>.bar:first-child{gap:5px}main>.bar:first-child button{font-size:12px;padding:6px}#yearWarning{font-size:12px}.metrics{margin:12px 0}.tools #query{flex-basis:100%}#list .sourceGrid time{font-size:13px;white-space:normal}#list .sourceAmount b{font-size:14px}#list .sourceMore .bar{gap:8px}#list .sourceGrid{padding:13px}.tools{gap:6px}.tools>*{font-size:13px}}
+@media print{.sourceActions,.prepIntro:not([open]),.prepIntro summary,#list button{display:none!important}#list .sourceGrid{grid-template-columns:147px 1fr 150px;gap:10px;padding:7px 9px}#list .sourceGrid h3,.sourceGrid time,.sourceAmount b{font-size:12px}.sourceGrid p,.sourceMore>p,.sourceGrid small,.sourceStatus,.sourceGrid time span{font-size:10.5px}.sourceMore{padding:4px 12px}#list article{break-inside:avoid}#yearWarning{padding:5px;font-size:11px}}
+</style><nav><b>재승그룹　/　디자인부　 ·　 2027</b><a href="./?v=full2027">연간일정표</a><a href="./?v=full2027#bidplan">입찰 연간계획</a><a href="./#awards">공모전</a><button onclick="window.print()">인쇄 / PDF</button></nav>
 <main><div class="bar"><h1>디자인 입찰 관리</h1><button id="undo" disabled>실행 취소</button><button class="primary" id="add">＋ 공고 추가</button></div>
-<div class="reportTabs" role="navigation" aria-label="입찰 목록 구분">
-<a href="#manage" data-view="manage" aria-current="page">3~12월 입찰 관리 <span id="activeN">–</span></a>
-<a href="#verified" data-view="verified">2027년 1월 마감 <span>6</span></a>
-<a href="#products" data-view="products">2027년 제품 발주 이력 <span>10</span></a>
-</div>
-<section id="sourceView" hidden>
-<div class="reportTop">
-<div><small>공고 원문 확인　2026.12.31　·　한국시간</small><h2 id="reportTitle"></h2><p id="reportHelp"></p></div>
-<div class="reportFilter"><input type="search" id="sourceQuery" aria-label="자료 검색" placeholder="발주기관 · 품목 · 공고번호"><button id="clearSource">초기화</button></div>
-</div>
-<div id="exclusive">육우자조금 홍보물과 소식지는 중복 응찰할 수 없습니다. 참가 전 두 공고의 제한 조건을 비교하세요.</div>
-<div class="bar reportBar"><b id="reportCount" role="status"></b><span id="basisNote"></span><button id="expandAll">상세 모두 열기</button></div>
-<div id="sourceList"></div>
-</section>
-<section id="management"><p>2027년 3월 1일~12월 31일에 입찰서 제출이 마감되는 공고입니다. 등록 기한과 제안서 접수 방법은 원문·정정 공고에서 확인하세요.</p><div class="feedBar"><b id="feedStatus" role="status">조사 목록 확인 중</b><span>매일 오전 8시경 조사 예정 · 한국시간</span><button id="syncFeed">목록 새로고침</button></div>
-<div class="reportNotice" id="noPeriod" hidden>현재 목록에는 3~12월 마감 공고가 없습니다. 별도 조사 자료에서 발주 조건을 확인하세요. <a href="#verified">1월 마감 6건 보기 ↗</a><a href="#products">2027년 제품 발주 이력 10건 보기 ↗</a></div><div class="metrics" id="stats"></div><section class="prepIntro">
-<div class="bar"><h2>부서별 입찰 준비</h2><a href="./?v=bid27#bidplan">월별 추진 계획 보기 ↗</a></div>
+<p>2027년 1월 1일~12월 31일에 입찰서 제출이 마감되는 공고입니다. 등록 기한과 제안서 접수 방법은 원문·정정 공고에서 확인하세요.</p><div class="feedBar"><b id="feedStatus" role="status">조사 목록 확인 중</b><span>매일 오전 8시경 조사 예정 · 한국시간</span><button id="syncFeed">목록 새로고침</button></div>
+<div class="metrics" id="stats"></div><details class="prepIntro"><summary>부서별 입찰 준비 · 공용 메일 설정 · 증명서 발급</summary>
+<div class="bar"><h2>부서별 입찰 준비</h2><a href="./?v=full2027#bidplan">월별 추진 계획 보기 ↗</a></div>
 <p>참가 결정 전에는 자격·원가·납기를 확인하고, 제출 전에는 시안·증빙·견적을 대조합니다. 접수 후 영업팀이 접수증을 보관합니다.</p>
-<div id="bookTools"><small>공용 주소를 한 번 등록하면 부서별 메일에 자동으로 입력됩니다. 주소는 이 브라우저에만 저장됩니다.</small><button id="openBook">공용 메일 설정 <span id="bookCount"></span></button></div><div id="teamGuide" class="teamGrid"></div><div id="allSites" class="docNav"></div></section><div class="bar tools"><input type="search" id="query" aria-label="공고 검색" placeholder="공고명 · 기관 · 담당자 · 공고번호 검색"><select id="filter" aria-label="진행 단계 필터"><option value="">전체 단계</option></select><select id="sort" aria-label="정렬"><option>제출 마감순</option><option>등록 마감순</option><option>금액 높은 순</option></select><button id="reset">전체 보기</button><button id="unhide" hidden>숨긴 공고 복원</button></div>
-<div id="list"></div><footer><span id="notice" role="status">변경 내용은 현재 브라우저에만 저장됩니다.</span><a href="https://www.g2b.go.kr/" target="_blank" rel="noopener">나라장터 ↗</a><button id="backup">백업 저장</button><button id="restore">백업 불러오기</button><input hidden type="file" id="file" accept=".json"></footer></section></main>
+<div id="bookTools"><small>공용 주소를 한 번 등록하면 부서별 메일에 자동으로 입력됩니다. 주소는 이 브라우저에만 저장됩니다.</small><button id="openBook">공용 메일 설정 <span id="bookCount"></span></button></div><div id="teamGuide" class="teamGrid"></div><div id="allSites" class="docNav"></div></details><div id="yearWarning" hidden>육우자조금 홍보물·소식지 두 건은 중복 응찰할 수 없습니다. 한 사업을 선택하고 타 축종 대행 제한도 확인하세요.</div><div class="bar tools"><input type="search" id="query" aria-label="공고 검색" placeholder="공고명 · 발주기관 · 품목 · 공고번호"><select id="period" aria-label="입찰 마감 월"><option value="">전체 월</option><option value="01">1월</option><option value="02">2월</option><option value="03">3월</option><option value="04">4월</option><option value="05">5월</option><option value="06">6월</option><option value="07">7월</option><option value="08">8월</option><option value="09">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select><select id="filter" aria-label="진행 단계 필터"><option value="">전체 단계</option></select><select id="sort" aria-label="정렬"><option>제출 마감순</option><option>등록 마감순</option><option>금액 높은 순</option></select><button id="reset">전체 보기</button><button id="showAllDetails">상세 열기·접기</button><button id="unhide" hidden>숨긴 공고 복원</button></div>
+<div id="list"></div><footer><span id="notice" role="status">변경 내용은 현재 브라우저에만 저장됩니다.</span><a href="https://www.g2b.go.kr/" target="_blank" rel="noopener">나라장터 ↗</a><button id="backup">백업 저장</button><button id="restore">백업 불러오기</button><input hidden type="file" id="file" accept=".json"></footer></main>
 <style>
 .teamGrid>div{display:flex;flex-direction:column;align-items:stretch}
 .teamGrid>div>small{margin-bottom:8px}
@@ -155,8 +144,8 @@ article .bar h2{min-width:0}article .tag.change{background:#ffedce;color:#784504
 </dialog><dialog id="panel"><form id="frm"><h2 id="title"></h2><p id="formHelp" class="help"></p><section class="fields">
 <label>공고명 *<input required name="subject"></label><label>발주기관 *<input required name="agency"></label>
 <label>공고번호<input name="code"></label><label>공고 링크<input type="url" name="url" pattern="https?://.+" placeholder="https://"></label>
-<label>금액 기준<select name="basis"><option>배정예산</option><option>기초금액</option><option>추정가격</option></select></label><label>공고 금액 (원)<input type="number" min="0" name="amount"></label>
-<label>참가 등록 마감 (한국시간)<input type="datetime-local" name="reg"></label><label>입찰서 제출 마감 (한국시간) *<input required type="datetime-local" name="due" min="2027-03-01T00:00" max="2027-12-31T23:59"></label>
+<label>금액 기준<select name="basis"><option>배정예산</option><option>기초금액</option><option>추정가격</option><option>사업예산</option><option>사업예산안</option><option>용역예정금액</option><option>사업예산 한도</option></select></label><label>공고 금액 (원)<input type="number" min="0" name="amount"></label>
+<label>참가 등록 마감 (한국시간)<input type="datetime-local" name="reg"></label><label>입찰서 제출 마감 (한국시간) *<input required type="datetime-local" name="due" min="2027-01-01T00:00" max="2027-12-31T23:59"></label>
 <label class="wide">참가 자격 및 필수 증빙<textarea rows="2" name="rules"></textarea></label>
 <label>담당자<input name="owner"></label><label>진행률 (%)<input name="pct" type="number" min="0" max="100" required></label>
 <label>진행 단계 및 결과<select name="phase" id="phase"></select></label><label>투찰 금액 (원)<input type="number" name="price" min="0"></label>
@@ -168,9 +157,9 @@ article .bar h2{min-width:0}article .tag.change{background:#ffedce;color:#784504
 const BidFeed=(()=>{
  const cacheKey='jaeseung.bids.public.2027.v1'
  const stamp=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'Z'))&&new Date(v+'Z').toISOString().slice(0,16)===v
- const eligible=b=>b&&stamp(b.due)&&b.due>='2027-03-01T00:00'&&b.due<'2028-01-01T00:00'
+ const eligible=b=>b&&stamp(b.due)&&b.due>='2027-01-01T00:00'&&b.due<'2028-01-01T00:00'
  const code=b=>String(b.code||'').trim().toUpperCase()
- const valid=data=>data&&data.version===1&&stamp(data.checked+'T00:00')&&Array.isArray(data.notices)&&Array.isArray(data.withdrawn)&&data.withdrawn.every(c=>typeof c==='string')&&data.notices.every(b=>b&&typeof b.code==='string'&&code(b)&&typeof b.agency==='string'&&b.agency.trim()&&typeof b.subject==='string'&&b.subject.trim()&&stamp(b.due)&&(!b.reg||stamp(b.reg))&&/^https:\/\/[^\s<>"']+$/i.test(b.url)&&['공고','정정','취소'].includes(b.state)&&['배정예산','기초금액','추정가격'].includes(b.basis)&&(b.amount===''||Number.isSafeInteger(b.amount)&&b.amount>=0)&&['rules','note','sales','design','production','admin'].every(k=>typeof b[k]==='string'))&&new Set(data.notices.map(code)).size===data.notices.length
+ const valid=data=>data&&data.version===1&&stamp(data.checked+'T00:00')&&Array.isArray(data.notices)&&Array.isArray(data.withdrawn)&&data.withdrawn.every(c=>typeof c==='string')&&data.notices.every(b=>b&&typeof b.code==='string'&&code(b)&&typeof b.agency==='string'&&b.agency.trim()&&typeof b.subject==='string'&&b.subject.trim()&&stamp(b.due)&&(!b.reg||stamp(b.reg))&&/^https:\/\/[^\s<>"']+$/i.test(b.url)&&['공고','정정','취소'].includes(b.state)&&['배정예산','기초금액','추정가격','사업예산','사업예산안','용역예정금액','사업예산 한도'].includes(b.basis)&&(b.amount===''||Number.isSafeInteger(b.amount)&&b.amount>=0)&&['scope','how'].every(k=>b[k]==null||typeof b[k]==='string')&&['rules','note','sales','design','production','admin'].every(k=>typeof b[k]==='string'))&&new Set(data.notices.map(code)).size===data.notices.length
  let feed=null,loading=false,error=false
  try{const cached=JSON.parse(localStorage.getItem(cacheKey));if(valid(cached))feed=cached}catch{}
  function message(){
@@ -185,7 +174,7 @@ const BidFeed=(()=>{
  if(localRow.hidden==='yes'||withdrawn.has(code(localRow)))return
  let row={...localRow,_i:index,_auto:!!remote}
  if(remote){
- for(const key of ['code','subject','agency','reg','due','url','basis','amount','rules','note','state','sales','design','production','admin'])row[key]=remote[key]??''
+ for(const key of ['code','subject','agency','reg','due','url','basis','amount','rules','note','scope','how','state','sales','design','production','admin'])row[key]=remote[key]??''
  row.phase=remote.state==='취소'?'공고 취소':(localRow.phase||'자격 검토')
  row.pct=localRow.pct||0
  }
@@ -261,17 +250,57 @@ function stamp(v,active){
  const left=time(v)-Date.now(),flag=active?(left<=0?'기한 경과':left<=86400000?'24시간 이내':left<=604800000?'7일 이내':''):''
  return esc(v.replace('T',' '))+(flag?'<small class="warn">'+flag+'</small>':'')
 }
+function liveArticle(b,i){
+ const closed=time(b.due)<=Date.now(),cancel=b.phase==='공고 취소'||b.state==='취소'
+ const amount=b.amount===''||b.amount==null?'금액 미확인':money(b.amount)
+ const label=String(b.url).startsWith('https://work.00data.kr/')?'공공일감':String(b.url).startsWith('https://www.g2b.go.kr/')?'나라장터 첨부':'공고 원문'
+ const external=/^https?:\/\//i.test(b.url)?'<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>':''
+ const date=b.due.slice(0,10).replaceAll('-','.'),hour=b.due.slice(11,16)
+ const dDay=Math.round((Date.parse(b.due.slice(0,10))-Date.parse(new Date(Date.now()+32400000).toISOString().slice(0,10)))/86400000)
+ const tag=cancel?'취소':closed?'마감':dDay?'D-'+dDay:'오늘 마감'
+ const warning=/재확인|확인 필요|중복 응찰|중복응찰/.test((b.note||'')+' '+(b.rules||''))
+ const caution=/재확인|면수 확인 필요/.test(b.note||'')?'<span class="revision">원문 확인</span>':''
+ const heading='<span class="sourceStatus '+(closed||cancel?'past':dDay<=7?'near':'')+'">'+tag+'</span>'+(b.state==='정정'&&!cancel?'<span class="revision">정정</span>':'')+caution
+ const detailId=b.code||b.subject+'|'+b.due,show=expandedBids.has(detailId)
+ return '<article data-entry="'+esc(detailId)+'"><div class="sourceGrid"><div>'+heading+'<time datetime="'+esc(b.due)+':00+09:00">'+esc(date)+'　'+esc(hour)+'<span>'+esc(b.how||'입찰서 제출')+(b.reg?'<br>등록 '+stamp(b.reg,!closed&&!cancel).split('<')[0].replace(/^2027-/,''):'')+'</span></time></div>'+
+ '<div class="sourceTitle"><small>'+esc(b.agency)+'　·　'+esc(b.code||'번호 미등록')+'</small><h3>'+esc(b.subject)+'</h3><p>'+esc(b.scope||b.rules||'공고 세부 조건을 확인하세요.')+'</p></div>'+
+ '<div class="sourceAmount"><small>'+esc(b.basis||'공고 금액')+'</small><b>'+amount+'</b><small>'+esc(b.phase)+' · '+Number(b.pct)+'%'+(b.owner?' · '+esc(b.owner):'')+'</small></div>'+
+ '<div class="sourceActions"><button aria-controls="info'+i+'" aria-expanded="'+show+'" data-show="'+i+'" aria-label="'+esc(b.subject)+' 상세 및 부서별 메일">'+(show?'접기 －':'상세·메일 ＋')+'</button>'+external+'</div></div>'+
+ '<div class="sourceMore" id="info'+i+'" '+(show?'':'hidden')+'>'+
+ '<div class="bar"><span class="tag">'+(b._auto?'자동 조사 · '+esc(b.state):'직접 등록')+'</span><b>참가 등록　'+(b.reg?stamp(b.reg,!closed&&!cancel):'별도 일시 미확인')+'</b><span>제출 마감　'+stamp(b.due,!closed&&!cancel)+'</span></div>'+
+ '<p><b>참가 자격</b><span>'+esc(b.rules||'원문 확인 필요')+'</span></p>'+(b.note?'<p class="'+(warning?'warn':'')+'"><b>접수 유의사항</b><span>'+esc(b.note)+'</span></p>':'')+
+ '<small>부서별 준비는 사내 업무 분담안입니다. 최종 서류와 접수 조건은 정정 공고까지 확인하세요.</small>'+teamPrep(b,i)+
+ (b.memo?'<p><b>메모</b><span>'+esc(b.memo)+'</span></p>':'')+'<footer><span>'+esc(b.owner||'담당 미지정')+(b.price?' · 투찰 '+money(b.price):'')+'</span><button onclick="editBid('+i+')">수정</button><button class="danger" onclick="removeBid('+i+')">'+(b._auto?'숨기기':'삭제')+'</button></footer></div></article>'
+}
+const expandedBids=new Set()
+const initialBid=new URLSearchParams(location.search).get('bid')||''
+if(initialBid){$('query').value=initialBid;expandedBids.add(initialBid)}
+$('list').addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-show]')
+ if(!btn)return
+ const target=$(btn.getAttribute('aria-controls')),key=btn.closest('article').dataset.entry,show=target.hidden
+ if(show)expandedBids.add(key)
+ else expandedBids.delete(key)
+ target.hidden=!show
+ btn.setAttribute('aria-expanded',String(show));btn.textContent=show?'접기 －':'상세·메일 ＋'
+})
+$('period').onchange=()=>render()
+$('showAllDetails').onclick=()=>{
+ const cards=[...document.querySelectorAll('#list article')]
+ const show=cards.some(a=>a.querySelector('.sourceMore').hidden)
+ for(const a of cards){const id=a.dataset.entry;if(show)expandedBids.add(id);else expandedBids.delete(id)}
+ render()
+}
 function render(){
  const q=$('query').value.trim().toLowerCase(),phase=$('filter').value,sort=$('sort').selectedIndex
  shown=BidFeed.rows(bids)
- $('activeN').textContent=shown.length
- $('noPeriod').hidden=!BidFeed.ready()||shown.length>0
  $('feedStatus').textContent=BidFeed.message()
- const rows=shown.map((b,i)=>({b,i})).filter(({b})=>(!phase||b.phase===phase)&&[b.subject,b.code,b.agency,b.owner].join(' ').toLowerCase().includes(q)).sort(({b:a},{b:b})=>sort===2?Number(b.amount)-Number(a.amount):sort===1?(time(a.reg)-time(b.reg)||time(a.due)-time(b.due)):time(a.due)-time(b.due))
+ const rows=shown.map((b,i)=>({b,i})).filter(({b})=>(!$('period').value||b.due.slice(5,7)===$('period').value)&&(!phase||b.phase===phase)&&[b.subject,b.code,b.agency,b.owner,b.scope,b.rules,b.how,b.note].join(' ').toLowerCase().includes(q)).sort(({b:a},{b:b})=>sort===2?Number(b.amount)-Number(a.amount):sort===1?(time(a.reg)-time(b.reg)||time(a.due)-time(b.due)):time(a.due)-time(b.due))
  const active=b=>phases.indexOf(b.phase)<3,soon=b=>active(b)&&[b.reg,b.due].some(v=>time(v)>Date.now()&&time(v)<=Date.now()+604800000)
  $('stats').innerHTML=[['조회 공고',rows.length],['등록·제출 7일 이내',rows.filter(x=>soon(x.b)).length],['결과 대기',rows.filter(x=>x.b.phase==='제출 완료').length],['낙찰',rows.filter(x=>x.b.phase==='낙찰').length]].map(([a,n])=>'<div>'+a+'<strong>'+n+'건</strong></div>').join('')
- $('list').innerHTML=rows.map(({b,i})=>'<article><div class="bar"><span class="tag">'+esc(b.phase)+'</span>'+(b._auto?'<span class="tag '+(b.state==='공고'?'':'change')+'">자동 · '+esc(b.state)+'</span>':'')+'<h2>'+esc(b.subject)+'</h2><b>'+esc(b.agency)+'</b></div><div class="row">'+
- [[esc(b.basis),money(b.amount)],['참가 등록',stamp(b.reg,active(b))],['입찰서 제출',stamp(b.due,active(b))],['담당자',esc(b.owner||'미지정')],['진행률 '+Number(b.pct)+'%','<progress value="'+Number(b.pct)+'" max="100"></progress>']].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><p><b>참가 자격</b>'+esc(b.rules||'확인 필요')+'</p>'+(b.note?'<p><b>공고 유의사항</b>'+esc(b.note)+'</p>':'')+teamPrep(b,i)+(b.memo?'<p><b>메모</b>'+esc(b.memo)+'</p>':'')+'<footer><span>'+esc(b.code||'번호 미등록')+'</span>'+(/^https?:\/\//.test(b.url)?'<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+(String(b.url).startsWith('https://work.00data.kr/')?'공공일감':'공고 정보')+' ↗</a>':'')+(b.price?'투찰 '+money(b.price):'')+'<button onclick="editBid('+i+')">수정</button><button class="danger" onclick="removeBid('+i+')">'+(b._auto?'숨기기':'삭제')+'</button></footer></article>').join('')||'<div class="emptyList"><b>'+(shown.length?'검색 조건에 맞는 공고가 없습니다.':BidFeed.ready()?'표시할 3~12월 마감 공고가 없습니다.':'자동 조사 목록을 확인 중이거나 불러올 수 없습니다.')+'</b><p>입찰서 제출일 기준입니다. 등록일과 납품일은 선정 기준에서 제외됩니다.</p></div>'
+ $('showAllDetails').hidden=!rows.length
+ $('yearWarning').hidden=!rows.some(({b})=>b.agency==='육우자조금관리위원회'&&time(b.due)>Date.now()&&b.state!=='취소')
+ $('list').innerHTML=rows.map(({b,i})=>liveArticle(b,i)).join('')||'<div class="emptyList"><b>'+(shown.length?'검색 조건에 맞는 공고가 없습니다.':BidFeed.ready()?'표시할 1~12월 마감 공고가 없습니다.':'자동 조사 목록을 확인 중이거나 불러올 수 없습니다.')+'</b><p>입찰서 제출일 기준입니다. 등록일과 납품일은 선정 기준에서 제외됩니다.</p></div>'
  $('unhide').hidden=!bids.some(b=>b.hidden==='yes')
  $('undo').disabled=!historyList.length
 }
@@ -284,7 +313,7 @@ function editBid(i){
  if(Object.hasOwn(b,el.name))el.value=b[el.name]
  }
  $('title').textContent=i<0?'입찰 공고 추가':b._auto?'입찰 진행 내용 수정':'입찰 공고 수정'
- $('formHelp').textContent=b._auto?'자동 조사 항목은 원문 기준으로 갱신됩니다. 담당자와 진행 상태, 투찰 금액, 메모를 기록하세요.':'제출 마감일은 2027년 3월 1일부터 12월 31일까지 입력할 수 있습니다.'
+ $('formHelp').textContent=b._auto?'자동 조사 항목은 원문 기준으로 갱신됩니다. 담당자와 진행 상태, 투찰 금액, 메모를 기록하세요.':'제출 마감일은 2027년 1월 1일부터 12월 31일까지 입력할 수 있습니다.'
  panel.showModal()
 }
 function removeBid(i){
@@ -298,7 +327,7 @@ form.onsubmit=e=>{
  const fields=Object.fromEntries(new FormData(form))
  const {_i,_auto,...before}=editing||{}
  const b={...before,...fields}
- if(!b.subject?.trim()||!b.agency?.trim()||!valid([b])||!BidFeed.eligible(b)||time(b.reg)<Infinity&&time(b.reg)>time(b.due))return alert('공고명, 기관명, 등록 기한과 2027년 3~12월 제출 일시를 확인하세요.')
+ if(!b.subject?.trim()||!b.agency?.trim()||!valid([b])||!BidFeed.eligible(b)||time(b.reg)<Infinity&&time(b.reg)>time(b.due))return alert('공고명, 기관명, 등록 기한과 2027년 1~12월 제출 일시를 확인하세요.')
  b.code=(b.code||'').trim()
  if(b.code&&[...bids.map((v,i)=>({...v,_i:i})),...shown].some(v=>v._i!==_i&&BidFeed.code(v)===BidFeed.code(b)))return alert('이미 등록한 공고번호입니다.')
  if(['제출 완료','낙찰','미낙찰'].includes(b.phase))b.pct=100
@@ -311,7 +340,7 @@ function updateRows(){
 }
 const refreshFeed=BidFeed.start(updateRows)||(()=>Promise.resolve())
 $('syncFeed').onclick=async()=>{const b=$('syncFeed');b.disabled=true;b.textContent='확인 중…';await refreshFeed();b.disabled=false;b.textContent='목록 새로고침'}
-function clearFilters(){$('query').value='';$('filter').value=''}
+function clearFilters(){$('query').value='';$('filter').value='';$('period').value='';if(location.search.includes('bid='))history.replaceState(null,'',location.pathname+location.hash)}
 $('query').oninput=$('sort').onchange=$('filter').onchange=render
 $('reset').onclick=()=>{clearFilters();$('sort').selectedIndex=0;render()}
 $('add').onclick=()=>editBid(-1)
@@ -444,12 +473,14 @@ function templates(){
  if(b){
  if(b.agency)lines.push('발주기관  '+oneLine(b.agency))
  if(b.code)lines.push('공고번호  '+oneLine(b.code))
+ if(b.scope)lines.push('과업  '+oneLine(b.scope))
  if(b.reg)lines.push('등록 마감  '+b.reg.replace('T',' '))
- lines.push((b.how==='현장 등록'?'현장 등록 마감  ':'제출 마감  ')+b.due.replace('T',' ')+' (한국시간)')
+ lines.push((b.how==='입찰 등록 · 방문'?'현장 등록 마감  ':'제출 마감  ')+b.due.replace('T',' ')+' (한국시간)')
  if(b.phase==='공고 취소'||b.state==='취소')lines.push('※ 취소된 공고입니다. 진행을 중지하고 변경 내용을 확인해 주세요.')
  }
  lines.push('',ask?'[준비 요청]':'[전달 자료]','• '+(topic||teamDocs[k]))
  if(!b)lines.push('• 공고 요구 시  '+condition)
+ if(b?.how)lines.push('• 제출 방식  '+oneLine(b.how))
  if(b?.rules)lines.push('• 참가 조건  '+oneLine(b.rules))
  if(b?.note)lines.push('• 제출 유의사항  '+oneLine(b.note))
  if(address)lines.push('','공고 확인  '+address)
@@ -465,8 +496,8 @@ $('mailPurpose').onchange=e=>{
  }
  templates()
 }
-function mailFor(k,i,record=null){
- const b=record||(i<0?null:shown[i])
+function mailFor(k,i){
+ const b=i<0?null:shown[i]
  if(i>=0&&!b)return
  currentMail={k,b}
  $('mailTitle').textContent=deptName(k)+' · 제출서류 메일'
@@ -483,8 +514,7 @@ $('mailDialog').onclose=()=>{
 document.addEventListener('click',async e=>{
  const btn=e.target.closest('button')
  if(!btn)return
- if(btn.dataset.jan!==undefined){const r=january[Number(btn.dataset.jan)];if(!r||time(r.due)<=Date.now()){expireNotices();return}mailFor(btn.dataset.dept,-1,r)}
- else if(btn.classList.contains('mailBtn'))mailFor(btn.dataset.dept,Number(btn.dataset.bid))
+ if(btn.classList.contains('mailBtn'))mailFor(btn.dataset.dept,Number(btn.dataset.bid))
  if(btn.dataset.copy){
  const field=$(btn.dataset.copy)
  if(!field.value){$('mailNote').textContent='먼저 내용을 입력하세요.';return}
@@ -564,296 +594,5 @@ $('draftMail').onclick=async()=>{
  finally{btn.disabled=false}
 }
 
-render();
-const january=[
- {
-  "subject": "2027년 「NABO Focus」 발간",
-  "agency": "국회예산정책처",
-  "code": "R26BK01902056-003",
-  "state": "정정",
-  "kind": "편집·인쇄",
-  "url": "https://work.00data.kr/projects/R26BK01902056",
-  "basis": "사업예산",
-  "amount": 74000000,
-  "reg": "2027-01-03T18:00",
-  "due": "2027-01-04T10:00",
-  "how": "전자 + 실물",
-  "scope": "국·영문 간행물 편집·인쇄 및 웹 게시용 PDF 제작",
-  "rules": "서울 주영업소, 인쇄사 신고(1518), 정기간행물 직접생산확인(5510151901), 중소기업·소상공인 확인. 공동계약 불가.",
-  "note": "나라장터에서 제안서 제출 후 가격 투찰. 제안요약서·시안 각 8부와 USB는 1월 4일 10시 전까지 우편 도착 또는 방문 제출.",
-  "sales": "온라인 제안서 접수 후 가격 투찰, 별도 실물 접수 확인",
-  "design": "국·영문 편집 시안, 제안요약서, 제출용 PDF와 USB 파일 준비",
-  "production": "요약서와 시안 각 8부 출력·검수 후 도착 시간 확인",
-  "admin": "서울 소재지, 인쇄사 신고, 정기간행물 직접생산확인 및 기업 규모 증빙 확인"
- },
- {
-  "subject": "2027년 서초구 소식지 제작 용역",
-  "agency": "서울특별시 서초구",
-  "code": "R26BK01895904-000",
-  "kind": "편집·인쇄",
-  "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01895904&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=03",
-  "basis": "기초금액",
-  "amount": 385044000,
-  "reg": "2027-01-03T18:00",
-  "due": "2027-01-04T16:00",
-  "how": "나라장터 + 방문",
-  "scope": "구정 소식지 제작. 공모시안은 타블로이드 13면, 70g e플러스지로 11부 제출",
-  "rules": "중소기업·소상공인 확인서와 정기간행물 직접생산확인(5510151901) 필요. 공동도급·하도급 불가.",
-  "note": "1월 4일 10~16시 서초구청 7층 홍보담당관에 직접 제출. 우편·이메일 불가. 전자투찰 금액과 제출 가격서 일치 확인.",
-  "sales": "나라장터 투찰, 가격제안서·산출내역서 밀봉 및 현장 접수",
-  "design": "기술제안서 Ⅱ, 타블로이드 13면 공모시안 편집·교정",
-  "production": "기술제안서 Ⅱ와 공모시안 각 11부 제작, 시안 용지 70g 확인",
-  "admin": "직접생산·중소기업 확인서, 재무제표, 참여인력·실적 및 신용평가 서류 확인"
- },
- {
-  "subject": "2027년 전주대학교 홍보물 제작 용역",
-  "agency": "전주대학교",
-  "code": "전주대학교 제2026-148호",
-  "kind": "홍보물",
-  "url": "https://mathedu.jj.ac.kr/jj/community/notice06.do?articleNo=538147&mode=view",
-  "basis": "용역예정금액",
-  "amount": 231640000,
-  "reg": "",
-  "due": "2027-01-06T10:30",
-  "how": "현장 등록",
-  "scope": "계약 후 1년간 대학 홍보물 제작. 제안서 6부, 발표용 USB 1개, 제작 실적물 3건",
-  "rules": "최근 3년 내 단일 홍보물 납품 실적 1억원 이상(VAT 포함). 입찰금액 5% 이상 보증보험증권 필수.",
-  "note": "본관 3층 총무지원실에 10시 29분 59초까지 입실. 제안서와 가격입찰서 별도 봉투, 우편 불가. 같은 날 14시 발표 예정.",
-  "sales": "단일 계약 실적 선별, 가격서 별도 밀봉 및 발표자 일정 확정",
-  "design": "제안서 6부와 발표 USB 1개 준비, 실적물 3건 선정",
-  "production": "실적물 상태 및 출력본 대조, 포장·방문 운송 일정 산정",
-  "admin": "납품 증빙, 참여인력 이력, 5% 이상 입찰보증보험증권 준비"
- },
- {
-  "subject": "2027년 굿네이버스 초등교육기관 캠페인 인쇄물 용역",
-  "agency": "굿네이버스 인터내셔날",
-  "code": "R26BK01902367-000",
-  "kind": "굿즈·인쇄",
-  "url": "https://work.00data.kr/projects/R26BK01902367",
-  "basis": "사업예산",
-  "amount": 230000000,
-  "reg": "",
-  "due": "2027-01-06T18:00",
-  "how": "이메일 접수",
-  "scope": "인성교육 리플릿·종이 키링·스티커 각 140,600개, 디지털교육 리플릿 3종 합계 170,400부 예정",
-  "rules": "경쟁입찰 유자격 업체로 참가 제한이 없어야 함. 최근 3년 실적과 신용평가 자료 제출. 입찰보증금은 확약서로 대체.",
-  "note": "공고문에 지정된 캠페인기획1팀·총무팀 이메일 두 곳에 제출. 1월 14일 발표 심사 예정. 수량은 변동 가능.",
-  "sales": "가격제안서와 세부 산출내역, 2개 접수처 확인",
-  "design": "사업제안서 PDF, 발주처 제공 원본의 재단선·접지선·키링 칼선 검토",
-  "production": "키링 3합지·도무송·코팅과 리플릿 접지, 사업장별 분류·포장 원가 산정",
-  "admin": "인감 날인 신청서, 사업자등록증, 최근 3년 실적, 신용평가·확약 서류 준비"
- },
- {
-  "subject": "2027년 육우자조금 홍보물 홍보협력사 선정",
-  "agency": "육우자조금관리위원회",
-  "code": "R26BK01883635-000",
-  "kind": "굿즈·인쇄",
-  "url": "https://work.00data.kr/projects/R26BK01883635",
-  "basis": "사업예산안",
-  "amount": 50000000,
-  "reg": "",
-  "due": "2027-01-14T15:00",
-  "how": "대구 방문",
-  "scope": "육우 요리책과 리플릿, 홍보 굿즈 기획·제작 및 배부",
-  "rules": "같은 위원회 2027년 홍보협력사 입찰에 중복 응찰 불가. 최근 2년 용역 실적 증명과 수입육·타 축종 관련 업무 제한 확인.",
-  "note": "1월 13~14일 대구 달성군에서 방문 접수. 14일 15시 마감. 제안서 10부 중 1부에만 업체명 표기. 예산 승인 결과에 따라 변경 가능.",
-  "sales": "소식지 건과 비교해 한 건만 선정, 세부 견적서 밀봉",
-  "design": "요리책·리플릿·굿즈 시안과 제안서 10부, 발표 USB 준비",
-  "production": "인쇄·후가공 및 굿즈 생산, 보관·배부 단가 검토",
-  "admin": "중복 응찰 여부와 경력 증빙, 입찰금액 5% 이상 보증 확인"
- },
- {
-  "subject": "2027년 육우자조금 소식지 제작 및 배부 홍보협력사 선정",
-  "agency": "육우자조금관리위원회",
-  "code": "R26BK01883687-000",
-  "kind": "편집·인쇄",
-  "url": "https://work.00data.kr/projects/R26BK01883687",
-  "basis": "사업예산안",
-  "amount": 65000000,
-  "reg": "",
-  "due": "2027-01-14T15:00",
-  "how": "대구 방문",
-  "scope": "2027년 육우자조금 소식지 제작·배부. 계약일부터 12월 말까지",
-  "rules": "같은 위원회 2027년 홍보협력사 입찰에 중복 응찰 불가. 최근 2년 용역 실적 증명과 수입육·타 축종 소식지 대행 제한 확인.",
-  "note": "1월 13~14일 대구 달성군 방문 접수. 14일 15시 마감. 제안서 1부만 기명, 나머지 9부 무기명. 예산 승인 결과에 따라 변경 가능.",
-  "sales": "홍보물 건과 중복 여부 확인 후 가격제안서·산출내역 밀봉",
-  "design": "소식지 편집안과 제안서 10부, USB 준비. 무기명본 업체 식별 요소 검수",
-  "production": "출력과 인쇄, 수량별 포장·배부 일정 및 비용 산정",
-  "admin": "용역 실적과 입찰금액 5% 이상 보증 확인, 중복 응찰 검토"
- }
-]
-const productHistory=[
- {
-  "agency": "주택관리공단",
-  "subject": "2027년 신년 달력 제작",
-  "due": "2026-11-06T14:00",
-  "how": "전자 견적",
-  "scope": "기초금액 60,340,000원",
-  "rules": "경남 본점, 소기업·소상공인 확인, 달력 제조 등록과 직접생산확인 필요. 인쇄사 또는 출판사 신고, 공동수급·하도급 불가. 계약 후 40일 이내 납품.",
-  "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01803652&bidPbancOrd=001&fileSeq=2&fileType=&prcmBsneSeCd=01"
- },
- {
-  "agency": "대한건설협회",
-  "subject": "2027년 건설수첩 및 달력 2종 제작",
-  "due": "2026-11-05T16:00",
-  "how": "입찰 등록",
-  "scope": "수첩 · 탁상 · 3단 벽걸이",
-  "rules": "최근 3년 건설단체·기업용 수첩 또는 달력 납품 실적 합계 4만 부 이상. 3개 품목 일괄 제작과 시도회별 로고·내지 편집. 11월 6일 현장 가격입찰.",
-  "url": "https://www.cak.or.kr/download.do?uuid=66f94e2d-7b6e-46e0-b018-8fd0ac72294d.pdf"
- },
- {
-  "agency": "한국항공우주산업",
-  "subject": "27년 다이어리 및 인쇄물 제작 용역업체 선정",
-  "due": "2026-11-05T14:00",
-  "how": "서류 제출",
-  "scope": "표지 3,000권 · 내지 6,500부",
-  "rules": "관리자 수첩 500세트와 회의실 달력 900세트 포함. 2021~2025년 중견기업 또는 공공기관 다이어리 제작 실적 5건 이상. 10월 30일 의향서 선접수.",
-  "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01787587&bidPbancOrd=000&fileSeq=3&fileType=&prcmBsneSeCd=22"
- },
- {
-  "agency": "국민건강보험 일산병원",
-  "subject": "2027년 일산병원 캘린더 구매",
-  "due": "2026-10-12T10:00",
-  "how": "공고 종료",
-  "scope": "4단 4,100부 · 5단 900부",
-  "rules": "캘린더 2종 총 5,000부. 중소기업자 간 제한경쟁으로 총액입찰 후 계약이행능력 심사.",
-  "url": "https://www.nhimc.or.kr/board/commBoardBidView.do?no=12135"
- },
- {
-  "agency": "국립공원공단",
-  "subject": "2027년 국립공원 달력 제작",
-  "due": "2026-09-14T10:00",
-  "how": "전자 투찰",
-  "scope": "사업금액 142,939,990원",
-  "rules": "달력 제조 등록 및 직접생산확인(4411200201), 중소기업·소상공인 확인 필요. 분할납품 불가. 납품 기한은 2026년 11월 12일.",
-  "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01712010&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=01"
- },
- {
-  "agency": "BNK금융지주",
-  "subject": "2027년도 BNK금융그룹 달력 제작",
-  "due": "2026-09-11T17:00",
-  "how": "입찰 등록",
-  "scope": "달력 4종 · 477,645부",
-  "rules": "부산·울산·경남 본사, 200선 이상 인쇄 가능. 최근 5년 BNK 달력 입찰 참여 이력 또는 단일계약 매출 1억원 이상 실적. 9월 14일 입찰.",
-  "url": "https://www.bnkfg.com/mobile/03/04.jsp?dataPageNo=1&dataSeqNo=6964&dataWhere="
- },
- {
-  "agency": "세이브더칠드런",
-  "subject": "2027년 손글씨 달력 인쇄·제작",
-  "due": "2026-08-28T23:59",
-  "how": "참가 신청",
-  "scope": "손글씨 달력 인쇄",
-  "rules": "8월 19일 공고 후 참가 신청 접수. 우선협상대상자 통보 예정 기간은 8월 31일~9월 3일. 발주처 게시물에 공고문과 제안요청서 첨부.",
-  "url": "https://m.sc.or.kr/mobile/news/noticeView.do?NO=73708"
- },
- {
-  "agency": "Sh수협은행",
-  "subject": "2027년도 Sh수협은행 달력 제작 용역",
-  "due": "2026-07-31T16:00",
-  "how": "가격 투찰",
-  "scope": "사업예산 190,000,000원",
-  "rules": "서울·경기 사무실과 등록 공장, 대국전 4색 이상 자체 옵셋인쇄기, FSC 인증 등 요구. 최근 2년 내 국내 단일 달력 계약 실적 1억 5천만원 이상.",
-  "url": "https://biz.suhyup-bank.com/ib20/mnu/CBM00970?boardGroup=0&boardTable=0&num=6800"
- },
- {
-  "agency": "신협중앙회",
-  "subject": "2027년도 달력·가계부·업무용 수첩 제작 및 보급",
-  "due": "2026-07-22T16:00",
-  "how": "서류 등록",
-  "scope": "달력 183만부 · 수첩 4.5만부",
-  "rules": "가계부 13만부 포함. 제조설비와 품목별 납품 실적 증빙. 업무용 수첩은 2023~2025년 단일계약 3만부 이상 실적 요구. 7월 27일 품목별 가격입찰.",
-  "url": "https://www.cu.co.kr/cu/na/ntt/selectNttInfo.do?mi=100008&nttSn=112702"
- },
- {
-  "agency": "한국화학융합시험연구원",
-  "subject": "2027년 KTR 달력 및 다이어리 제작용역",
-  "due": "2026-07-13T11:30",
-  "how": "제안서 접수",
-  "scope": "사업예산 110,000,000원",
-  "rules": "탁상 10,000부, 벽걸이 3,000개, 다이어리 4,000부를 개별 포장. 쇼핑백·택배박스·단상자 포함. 마감 시 주영업소 서울·인천·경기 소재 요건.",
-  "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01614274&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=03"
- }
-]
-let reportMode='manage'
-function sourceURL(b){
- const link=new URL(b.url)
- const label=link.hostname==='work.00data.kr'?'공공일감':link.hostname==='www.g2b.go.kr'?'나라장터 PDF':link.pathname.endsWith('.pdf')?'공고 PDF':'공고 원문'
- return '<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
-}
-function reportRow(b,i,isHistory){
- const ended=isHistory||time(b.due)<=Date.now()
- const dept=isHistory?'':'<div class="teamGrid">'+prepTeams.map(([key,name])=>'<div><b>'+name+'</b><small>'+esc(b[key])+'</small>'+(ended?'':'<button class="mailBtn" data-jan="'+i+'" data-dept="'+key+'">공고별 서류 메일</button>')+'</div>').join('')+'</div>'
- const badge=ended?'마감':b.state==='정정'?'정정 공고':'마감 전'
- const label=isHistory?'발주 내역':b.basis
- const content=isHistory?b.scope:money(b.amount)
- const titleLine=isHistory?b.agency:b.agency+'　·　'+b.code
- return '<article><div class="sourceGrid"><div><span class="sourceStatus '+(ended?'past':'')+'">'+badge+'</span><time datetime="'+b.due+':00+09:00">'+b.due.slice(0,10).replaceAll('-','.')+'<span>'+b.due.slice(11)+'　'+esc(b.how)+'</span></time></div>'+
- '<div class="sourceTitle"><small>'+esc(titleLine)+'</small><h3>'+esc(b.subject)+'</h3><p>'+esc(isHistory?b.rules:b.scope)+'</p></div>'+
- '<div class="sourceAmount"><small>'+label+'</small><b>'+esc(content)+'</b></div>'+
- '<div class="sourceActions">'+(isHistory?'':'<button class="openSource" aria-controls="info'+i+'" aria-expanded="false" aria-label="'+esc(b.subject)+' 상세 보기">상세 보기 ＋</button>')+sourceURL(b)+'</div></div>'+
- (isHistory?'':'<div class="sourceMore" id="info'+i+'" hidden>'+(b.reg?'<p><b>자격 등록</b><span>'+esc(b.reg.replace('T',' '))+' 마감</span></p>':'')+'<p><b>참가 조건</b><span>'+esc(b.rules)+'</span></p><p><b>접수 방법</b><span>'+esc(b.note)+'</span></p><p><b>부서별 준비</b><span>공고를 바탕으로 나눈 사내 업무입니다. 최종 제출 목록과 변경 사항은 원문을 확인하세요.</span></p>'+dept+'</div>')+'</article>'
-}
-function showDetails(btn,yes){
- $(btn.getAttribute('aria-controls')).hidden=!yes
- btn.setAttribute('aria-expanded',String(yes))
- btn.textContent=yes?'상세 닫기 －':'상세 보기 ＋'
- btn.setAttribute('aria-label',btn.closest('article').querySelector('h3').textContent+(yes?' 상세 닫기':' 상세 보기'))
-}
-function expandLabel(){
- $('expandAll').textContent=document.querySelector('.openSource[aria-expanded="false"]')?'상세 모두 열기':'상세 모두 닫기'
-}
-$('sourceList').addEventListener('click',e=>{
- const btn=e.target.closest('.openSource')
- if(btn){showDetails(btn,btn.getAttribute('aria-expanded')==='false');expandLabel()}
-})
-$('expandAll').onclick=()=>{
- const yes=!!document.querySelector('.openSource[aria-expanded="false"]')
- document.querySelectorAll('.openSource').forEach(btn=>showDetails(btn,yes))
- expandLabel()
-}
-function fillReport(){
- const history=reportMode==='products'
- const records=history?productHistory:january
- const q=$('sourceQuery').value.toLowerCase().trim()
- const cards=records.map((b,i)=>[b,i]).filter(([b])=>[b.subject,b.agency,b.code,b.scope,b.rules,b.note,b.kind,b.url].join(' ').toLowerCase().includes(q))
- $('reportCount').textContent=(q?'검색 결과 ':'공고 ')+cards.length+'건'
- $('sourceList').innerHTML=cards.map(([b,i])=>reportRow(b,i,history)).join('')||'<div class="emptyList">일치하는 공고가 없습니다. 기관명이나 품목을 바꿔 보세요.</div>'
- $('expandAll').hidden=history||!cards.length
- $('exclusive').hidden=history||!cards.some(([b])=>b.agency==='육우자조금관리위원회')
- expandLabel()
-}
-function setView(){
- reportMode=location.hash==='#verified'?'verified':location.hash==='#products'?'products':'manage'
- const managed=reportMode==='manage',history=reportMode==='products'
- $('management').hidden=!managed
- $('sourceView').hidden=managed
- $('undo').hidden=$('add').hidden=!managed
- for(const a of document.querySelectorAll('.reportTabs a')){
- if(a.dataset.view===reportMode)a.setAttribute('aria-current','page')
- else a.removeAttribute('aria-current')
- }
- if(managed){render();return}
- $('sourceView').classList.toggle('history',history)
- $('reportTitle').textContent=history?'2027년용 달력·다이어리 발주 이력':'2027년 1월 마감 공고'
- $('reportHelp').textContent=history?'2026년에 접수가 끝난 공고입니다. 다음 시즌의 수량·실적·설비 요건을 미리 검토할 때 참고하세요.':'12월 31일 기준으로 별도 정리한 공고입니다. 상세 보기에서 부서별 준비사항을 확인하고 기한 전까지 메일을 작성할 수 있습니다.'
- $('basisNote').textContent=history?'표시한 금액은 부가세 포함 · 발주처별 접수 단계 기준':'부가세 포함 · 접수 전 정정·취소 여부를 원문에서 확인하세요.'
- $('sourceQuery').value=''
- $('sourceQuery').placeholder=history?'발주기관 · 품목 · 실적 요건':'발주기관 · 품목 · 공고번호'
- fillReport()
-}
-$('sourceQuery').oninput=fillReport
-$('clearSource').onclick=()=>{$('sourceQuery').value='';fillReport()}
-addEventListener('hashchange',setView)
-function expireNotices(){
- if(reportMode!=='verified')return
- for(const btn of document.querySelectorAll('#sourceList button[data-jan]')){
- if(time(january[btn.dataset.jan].due)>Date.now())continue
- const badge=btn.closest('article').querySelector('.sourceStatus')
- badge.classList.add('past');badge.textContent='마감';btn.remove()
- }
-}
-setInterval(expireNotices,30000)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)expireNotices()})
-setView()
-setInterval(()=>{if(!document.hidden&&!document.activeElement?.closest("#list"))updateRows()},60000)
+render();setInterval(()=>{if(!document.hidden&&!document.activeElement?.closest("#list"))updateRows()},60000)
 </script></html>
