@@ -1,33 +1,133 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027 디자인부 입찰 관리 | 재승그룹</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027 디자인부 입찰 관리 | 재승그룹</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#143044;font:14px/1.55 "Malgun Gothic",sans-serif;word-break:keep-all}nav,footer,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:14px 4%;background:#102c40;color:white}nav a{color:#97eddb}nav b{margin-right:auto}a{color:#006d68;text-underline-offset:3px}main{max-width:1390px;margin:auto;padding:26px 4%}h1{font-size:30px;margin:0 auto 0 0;letter-spacing:-1.5px}p,small{color:#526879}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #c3d0d9;padding:8px 11px;border-radius:6px;min-width:0}button{cursor:pointer;font-weight:bold}button:hover{border-color:#008675}button:disabled{opacity:.55;cursor:default}.primary{background:#006f63;color:white;border-color:#006f63}.danger,.warn{color:#a23720}.metrics,.row,.fields{display:grid;gap:14px}.metrics{grid-template-columns:repeat(4,1fr);margin:20px 0}.metrics div,article{background:white;border:1px solid #dbe4e8;border-radius:12px;padding:17px 20px}.metrics strong{display:block;font-size:25px;letter-spacing:-1px;color:#006f63}.metrics div:first-child{background:#15384f;color:white}.metrics div:first-child strong{color:white}#query{flex:1;min-width:160px}article{margin:14px 0;break-inside:avoid}h2{margin:0 auto 0 0;font-size:18px;overflow-wrap:anywhere}.tag{background:#e3f5ef;color:#006753;padding:4px 9px;border-radius:5px;font-weight:bold}.row{grid-template-columns:1.25fr 1fr 1fr 1fr 1fr;margin-top:12px;padding:12px 0;border-block:1px solid #e2e9ed}.row b,small{display:block}article p{margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}article p b{color:#15384f;margin-right:10px}progress{width:95%;accent-color:#007969;height:9px}article footer{justify-content:flex-end}footer a{margin-right:auto}footer button{padding:5px 12px}dialog{width:min(740px,96vw);border:0;border-radius:14px;padding:24px;color:inherit;max-height:94vh}dialog::backdrop{background:#102c4099}.fields{grid-template-columns:1fr 1fr;margin:14px 0;gap:9px}label{font-weight:bold;font-size:13px;min-width:0}label>*{display:block;width:100%;margin-top:3px;font-weight:400}.wide{grid-column:1/-1}form footer{justify-content:flex-end}#notice{margin-right:auto}#list{overflow-wrap:anywhere}
 @media(max-width:800px){.metrics,.row{grid-template-columns:1fr 1fr;gap:8px}.metrics div,article{padding:12px}.metrics strong{font-size:20px}.fields{grid-template-columns:1fr}h1{font-size:24px}h2{font-size:16px}main{padding:16px 3%}.row b{font-size:13px}nav b{width:100%}}
 @page{size:A4 landscape;margin:10mm}@media print{nav,.tools,button,dialog,main>p,main>footer,progress,article footer{display:none!important}body{background:white;font-size:11px;line-height:1.3;print-color-adjust:exact}main{padding:0}h1{font-size:20px}.metrics{margin:8px 0}.metrics div,article{padding:8px 12px}.metrics strong,h2{font-size:14px}article{margin:7px 0}.row{margin-top:4px;padding:5px 0}article p{margin:3px 0}}
+</style><style>
+nav button{color:#143044}.feedBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:8px;padding:11px 14px;background:#e2f1ec;border-radius:8px;color:#144f48;font-size:13px}
+.feedBar button{margin-left:auto;padding:5px 10px}.feedBar a{color:#00615c}.prepIntro{margin:20px 0}.prepIntro .bar a{font-size:13px}
+.teamGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.teamGrid>div{background:white;padding:14px;border-radius:9px;border:1px solid #d4e1e7;overflow-wrap:anywhere}
+#teamGuide>div{border-top:3px solid #007768}
+#teamGuide>div:nth-child(2){border-color:#345c98}
+#teamGuide>div:nth-child(3){border-color:#a26021}
+#teamGuide>div:nth-child(4){border-color:#66589c}
+.teamGrid b{font-size:14px;display:block}.teamGrid small{margin-top:7px}.teamGrid span{font-size:13px;display:block;margin-top:5px}
+.teamGrid select{margin-top:8px;width:100%;padding:5px 8px}.teamGrid select.done{background:#e1f5ef;color:#006954}
+.teamGrid .printStatus{display:none}
+.teamGrid select:focus{outline:2px solid #06846d}
+article .teamGrid{margin:10px 0}
+article .teamGrid>div{background:#f4f8fa;border:0}
+article .teamGrid small{font-size:13px}
+article .bar h2{min-width:0}article .tag.change{background:#ffedce;color:#784504}
+.emptyList{background:white;border:1px dashed #b7cbd2;border-radius:10px;text-align:center;padding:25px;margin:15px 0}.emptyList b{font-size:16px}.emptyList p{margin:4px 0 0}
+#frm [readonly],#frm select:disabled{background:#e8eff4;color:#314f60}#frm .help{margin:6px 0}
+@media(max-width:960px){.teamGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.teamGrid{grid-template-columns:1fr}.feedBar button{margin-left:0}article footer{justify-content:flex-start}}
+@media print{.teamGrid{grid-template-columns:repeat(4,1fr)}.teamGrid>div{padding:6px}.teamGrid small,.teamGrid span,.teamGrid b{font-size:10px}.teamGrid select,.prepIntro a,.feedBar a{display:none}.teamGrid .printStatus{display:block;color:#126258;font-size:11px}.feedBar{padding:5px;font-size:11px}.prepIntro{margin:10px 0}article .teamGrid{margin:5px 0}}
 </style>
-<nav><b>재승그룹　/　디자인부　 ·　 2027</b><a href="./">연간일정표</a><a href="./#awards">공모전</a><button onclick="window.print()">인쇄 / PDF</button></nav>
+<nav><b>재승그룹　/　디자인부　 ·　 2027</b><a href="./?v=bid27">연간일정표</a><a href="./?v=bid27#bidplan">입찰 연간계획</a><a href="./#awards">공모전</a><button onclick="window.print()">인쇄 / PDF</button></nav>
 <main><div class="bar"><h1>디자인 입찰 관리</h1><button id="undo" disabled>실행 취소</button><button class="primary" id="add">＋ 공고 추가</button></div>
-<p>초기 공고 3건은 2026년 12월 31일 조사 기준입니다. 자동 갱신되지 않으므로 참가 전 공고번호로 원문과 정정 공고를 확인하세요.</p>
-<div class="metrics" id="stats"></div><div class="bar tools"><input type="search" id="query" aria-label="공고 검색" placeholder="공고명 · 기관 · 담당자 · 공고번호 검색"><select id="filter" aria-label="진행 단계 필터"><option value="">전체 단계</option></select><select id="sort" aria-label="정렬"><option>제출 마감순</option><option>등록 마감순</option><option>금액 높은 순</option></select><button id="reset">전체 보기</button></div>
+<p>2027년 3월 1일~12월 31일에 입찰서 제출이 마감되는 공고입니다. 등록 기한과 제안서 접수 방법은 원문·정정 공고에서 확인하세요.</p><div class="feedBar"><b id="feedStatus" role="status">조사 목록 확인 중</b><span>매일 오전 8시경 조사 예정 · 한국시간</span><button id="syncFeed">목록 새로고침</button></div>
+<div class="metrics" id="stats"></div><section class="prepIntro">
+<div class="bar"><h2>부서별 입찰 준비</h2><a href="./?v=bid27#bidplan">월별 추진 계획 보기 ↗</a></div>
+<p>참가 결정 전에는 자격·원가·납기를 확인하고, 제출 전에는 시안·증빙·견적을 대조합니다. 접수 후 영업팀이 접수증을 보관합니다.</p>
+<div id="teamGuide" class="teamGrid"></div></section><div class="bar tools"><input type="search" id="query" aria-label="공고 검색" placeholder="공고명 · 기관 · 담당자 · 공고번호 검색"><select id="filter" aria-label="진행 단계 필터"><option value="">전체 단계</option></select><select id="sort" aria-label="정렬"><option>제출 마감순</option><option>등록 마감순</option><option>금액 높은 순</option></select><button id="reset">전체 보기</button><button id="unhide" hidden>숨긴 공고 복원</button></div>
 <div id="list"></div><footer><span id="notice" role="status">변경 내용은 현재 브라우저에만 저장됩니다.</span><a href="https://www.g2b.go.kr/" target="_blank" rel="noopener">나라장터 ↗</a><button id="backup">백업 저장</button><button id="restore">백업 불러오기</button><input hidden type="file" id="file" accept=".json"></footer></main>
-<dialog id="panel"><form id="frm"><h2 id="title"></h2><section class="fields">
+<dialog id="panel"><form id="frm"><h2 id="title"></h2><p id="formHelp" class="help"></p><section class="fields">
 <label>공고명 *<input required name="subject"></label><label>발주기관 *<input required name="agency"></label>
 <label>공고번호<input name="code"></label><label>공고 링크<input type="url" name="url" pattern="https?://.+" placeholder="https://"></label>
 <label>금액 기준<select name="basis"><option>배정예산</option><option>기초금액</option><option>추정가격</option></select></label><label>공고 금액 (원)<input type="number" min="0" name="amount"></label>
-<label>참가 등록 마감 (한국시간)<input type="datetime-local" name="reg"></label><label>입찰서 제출 마감 (한국시간) *<input required type="datetime-local" name="due"></label>
+<label>참가 등록 마감 (한국시간)<input type="datetime-local" name="reg"></label><label>입찰서 제출 마감 (한국시간) *<input required type="datetime-local" name="due" min="2027-03-01T00:00" max="2027-12-31T23:59"></label>
 <label class="wide">참가 자격 및 필수 증빙<textarea rows="2" name="rules"></textarea></label>
 <label>담당자<input name="owner"></label><label>진행률 (%)<input name="pct" type="number" min="0" max="100" required></label>
 <label>진행 단계 및 결과<select name="phase" id="phase"></select></label><label>투찰 금액 (원)<input type="number" name="price" min="0"></label>
 <label class="wide">제안서 제출 방법 · 준비 사항 · 결과 메모<textarea name="memo" rows="2"></textarea></label>
 </section><footer><button type="button" onclick="document.getElementById('panel').close()">취소</button><button class="primary">저장</button></footer></form></dialog>
 <script>
+
+// Published notices are read-only. Only workflow fields and manual entries live in this browser.
+const BidFeed=(()=>{
+ const cacheKey='jaeseung.bids.public.2027.v1'
+ const stamp=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'Z'))&&new Date(v+'Z').toISOString().slice(0,16)===v
+ const eligible=b=>b&&stamp(b.due)&&b.due>='2027-03-01T00:00'&&b.due<'2028-01-01T00:00'
+ const code=b=>String(b.code||'').trim().toUpperCase()
+ const valid=data=>data&&data.version===1&&stamp(data.checked+'T00:00')&&Array.isArray(data.notices)&&Array.isArray(data.withdrawn)&&data.withdrawn.every(c=>typeof c==='string')&&data.notices.every(b=>b&&typeof b.code==='string'&&code(b)&&typeof b.agency==='string'&&b.agency.trim()&&typeof b.subject==='string'&&b.subject.trim()&&stamp(b.due)&&(!b.reg||stamp(b.reg))&&/^https:\/\/[^\s<>"']+$/i.test(b.url)&&['공고','정정','취소'].includes(b.state)&&['배정예산','기초금액','추정가격'].includes(b.basis)&&(b.amount===''||Number.isSafeInteger(b.amount)&&b.amount>=0)&&['rules','note','sales','design','production','admin'].every(k=>typeof b[k]==='string'))&&new Set(data.notices.map(code)).size===data.notices.length
+ let feed=null,loading=false,error=false
+ try{const cached=JSON.parse(localStorage.getItem(cacheKey));if(valid(cached))feed=cached}catch{}
+ function message(){
+ const age=feed?(Date.now()-Date.parse(feed.checked+'T00:00:00+09:00'))/86400000:0
+ return (loading?'목록 확인 중 · ':error?'갱신 실패 · ':'')+(feed?'공고 조사일 '+feed.checked+(age>2?' · 업데이트 지연':'')+(error?' · 이전 자료 표시':''):loading?'자동 조사 자료를 가져옵니다':'조사 자료를 불러오지 못했습니다')
+ }
+ function rows(local){
+ const withdrawn=new Set((feed?.withdrawn||[]).map(c=>code({code:c})))
+ const sources=new Map((feed?.notices||[]).map(b=>[code(b),b]))
+ const all=[]
+ function add(localRow,index,remote){
+ if(localRow.hidden==='yes'||withdrawn.has(code(localRow)))return
+ let row={...localRow,_i:index,_auto:!!remote}
+ if(remote){
+ for(const key of ['code','subject','agency','reg','due','url','basis','amount','rules','note','state','sales','design','production','admin'])row[key]=remote[key]??''
+ row.phase=remote.state==='취소'?'공고 취소':(localRow.phase||'자격 검토')
+ row.pct=localRow.pct||0
+ }
+ if(eligible(row))all.push(row)
+ }
+ local.forEach((b,i)=>{if(!b)return;const k=code(b);add(b,i,sources.get(k));sources.delete(k)})
+ for(const b of sources.values())add({},-1,b)
+ return all.sort((a,b)=>a.due.localeCompare(b.due))
+ }
+ async function load(){
+ if(loading||location.protocol==='file:')return
+ loading=true;error=false
+ try{
+ const response=await fetch('./bid-notices.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)})
+ if(!response.ok)throw Error()
+ const next=await response.json()
+ if(!valid(next)||feed&&next.checked<feed.checked)throw Error()
+ feed=next
+ try{localStorage.setItem(cacheKey,JSON.stringify(next))}catch{}
+ }catch{error=true}
+ finally{loading=false}
+ }
+ function start(update){
+ async function refresh(){await load();update()}
+ if(location.protocol==='file:')return
+ refresh()
+ setInterval(()=>{if(!document.hidden)refresh()},900000)
+ window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
+ return refresh
+ }
+ return {rows,message,start,eligible,code,ready:()=>!!feed}
+})()
+const prepTeams=[
+ ['sales','영업팀','공고·정정본 대조, 제출 일정표와 견적서 작성','현장 설명회, 제안 발표, 방문 접수'],
+ ['design','디자인팀','규격별 시안과 포트폴리오 제작, 교정·사용권 확인','익명 제안서, 출력본·USB, 실물 견본'],
+ ['production','제작·생산관리팀','용지·후가공 원가표와 생산·포장·배송 일정 작성','시제품, 설비 자료, 분할 포장·배송표'],
+ ['admin','총무회계팀','지역·업종·세부품명과 증빙 유효기간 확인','직접생산확인증명서, 중소기업확인서, 실적·보증·위임 서류']
+]
+
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const key='jaeseung.bids.2027.v1',historyList=[],phases=['자격 검토','참가 준비','제안서 작성','제출 완료','낙찰','미낙찰','불참','공고 취소'],form=$('frm'),panel=$('panel')
 for(const item of phases)for(const id of ['filter','phase'])$(id).add(new Option(item,item))
-let bids=[
-{subject:'2027년 경제청소식지 IFEZ 저널 제작',agency:'인천광역시 경제자유구역청',code:'R26BK01903121',amount:198000000,reg:'2027-01-04T18:00',due:'2027-01-05T17:00',rules:'인천광역시 지역 제한 · 출판사 또는 정기간행물사업자(잡지). 소재지 요건부터 확인',url:'https://work.00data.kr/projects/R26BK01903121'},
-{subject:'2027년 소식지 흥미진진 공주 제작',agency:'공주시',code:'R26BK01919744',amount:320000000,reg:'2027-01-13T18:00',due:'2027-01-14T10:00',rules:'출판사·인쇄사·정기간행물사업자(잡지) 중 하나 및 정기간행물 직접생산확인증명서(5510151901)',memo:'전자입찰과 별도로 1월 14일 10~17시 공주시청 홍보미디어실에 제안서와 디자인 시안 방문 제출',url:'https://work.00data.kr/projects/R26BK01919744'},
-{subject:'2027~2028년 사보 기획·디자인 용역(계간)',agency:'한국전력기술',code:'E092600153',basis:'기초금액',amount:260040000,reg:'2027-01-18T10:00',due:'2027-01-22T14:00',rules:'기타인쇄물 직접생산확인증명서(5510159901) · 최근 3년 내 단일계약 2억원 이상 사보 기획·디자인 실적(부가세 별도)',url:'https://g2b.dima.tools/list-srm/E092600153'}
-].map(b=>({phase:phases[0],pct:0,basis:'배정예산',...b})),editing=-1
+let bids=[],editing=null,shown=[],pending=false
+const progressSteps=['미확인','준비 중','완료','해당 없음']
+$('teamGuide').innerHTML=prepTeams.map(([key,name,base,conditional])=>'<div><b>'+name+'</b><span>'+base+'</span><small>요구 시 · '+conditional+'</small></div>').join('')
+function teamPrep(b,i){
+ return '<div class="teamGrid">'+prepTeams.map(([k,name,base])=>{
+ const state=progressSteps.includes(b['step_'+k])?b['step_'+k]:progressSteps[0]
+ return '<div><b>'+name+'</b><small>'+esc(b[k]||base)+'</small><select class="'+(state==='완료'?'done':'')+'" aria-label="'+esc(b.subject+' '+name+' 준비 상태')+'" onchange="setTeam('+i+',\''+k+'\',this.value)">'+progressSteps.map(v=>'<option '+(v===state?'selected':'')+'>'+v+'</option>').join('')+'</select><span class="printStatus">'+state+'</span></div>'
+ }).join('')+'</div>'
+}
+function put(row,fields){
+ const next=bids.slice()
+ const {_i,_auto,...record}=row
+ const saved={...record,...fields}
+ if(_auto)saved.source='auto'
+ next[_i<0?next.length:_i]=saved
+ save(next)
+}
+function setTeam(i,k,v){put(shown[i],{['step_'+k]:v})}
 const money=v=>v===''||v==null?'미입력':Number(v).toLocaleString('ko-KR')+'원'
 const time=v=>v?Date.parse(v+':00+09:00'):Infinity
 const valid=a=>Array.isArray(a)&&a.every(b=>b&&typeof b.subject==='string'&&typeof b.agency==='string'&&phases.includes(b.phase)&&Number.isFinite(time(b.due))&&(!b.reg||Number.isFinite(time(b.reg)))&&Number.isInteger(+b.pct)&&+b.pct>=0&&+b.pct<=100&&Object.values(b).every(v=>['number','string'].includes(typeof v)))
@@ -45,34 +145,60 @@ function stamp(v,active){
 }
 function render(){
  const q=$('query').value.trim().toLowerCase(),phase=$('filter').value,sort=$('sort').selectedIndex
- const rows=bids.map((b,i)=>({b,i})).filter(({b})=>(!phase||b.phase===phase)&&[b.subject,b.code,b.agency,b.owner].join(' ').toLowerCase().includes(q)).sort(({b:a},{b:b})=>sort===2?Number(b.amount)-Number(a.amount):sort===1?(time(a.reg)-time(b.reg)||time(a.due)-time(b.due)):time(a.due)-time(b.due))
+ shown=BidFeed.rows(bids)
+ $('feedStatus').textContent=BidFeed.message()
+ const rows=shown.map((b,i)=>({b,i})).filter(({b})=>(!phase||b.phase===phase)&&[b.subject,b.code,b.agency,b.owner].join(' ').toLowerCase().includes(q)).sort(({b:a},{b:b})=>sort===2?Number(b.amount)-Number(a.amount):sort===1?(time(a.reg)-time(b.reg)||time(a.due)-time(b.due)):time(a.due)-time(b.due))
  const active=b=>phases.indexOf(b.phase)<3,soon=b=>active(b)&&[b.reg,b.due].some(v=>time(v)>Date.now()&&time(v)<=Date.now()+604800000)
  $('stats').innerHTML=[['조회 공고',rows.length],['등록·제출 7일 이내',rows.filter(x=>soon(x.b)).length],['결과 대기',rows.filter(x=>x.b.phase==='제출 완료').length],['낙찰',rows.filter(x=>x.b.phase==='낙찰').length]].map(([a,n])=>'<div>'+a+'<strong>'+n+'건</strong></div>').join('')
- $('list').innerHTML=rows.map(({b,i})=>'<article><div class="bar"><span class="tag">'+esc(b.phase)+'</span><h2>'+esc(b.subject)+'</h2><b>'+esc(b.agency)+'</b></div><div class="row">'+
- [[esc(b.basis),money(b.amount)],['참가 등록',stamp(b.reg,active(b))],['입찰서 제출',stamp(b.due,active(b))],['담당자',esc(b.owner||'미지정')],['진행률 '+Number(b.pct)+'%','<progress value="'+Number(b.pct)+'" max="100"></progress>']].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><p><b>참가 자격</b>'+esc(b.rules||'확인 필요')+'</p>'+(b.memo?'<p><b>메모</b>'+esc(b.memo)+'</p>':'')+'<footer><span>'+esc(b.code||'번호 미등록')+'</span>'+(/^https?:\/\//.test(b.url)?'<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">공고 정보 ↗</a>':'')+(b.price?'투찰 '+money(b.price):'')+'<button onclick="editBid('+i+')">수정</button><button class="danger" onclick="removeBid('+i+')">삭제</button></footer></article>').join('')||'<p>표시할 공고가 없습니다.</p>'
+ $('list').innerHTML=rows.map(({b,i})=>'<article><div class="bar"><span class="tag">'+esc(b.phase)+'</span>'+(b._auto?'<span class="tag '+(b.state==='공고'?'':'change')+'">자동 · '+esc(b.state)+'</span>':'')+'<h2>'+esc(b.subject)+'</h2><b>'+esc(b.agency)+'</b></div><div class="row">'+
+ [[esc(b.basis),money(b.amount)],['참가 등록',stamp(b.reg,active(b))],['입찰서 제출',stamp(b.due,active(b))],['담당자',esc(b.owner||'미지정')],['진행률 '+Number(b.pct)+'%','<progress value="'+Number(b.pct)+'" max="100"></progress>']].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><p><b>참가 자격</b>'+esc(b.rules||'확인 필요')+'</p>'+(b.note?'<p><b>공고 유의사항</b>'+esc(b.note)+'</p>':'')+teamPrep(b,i)+(b.memo?'<p><b>메모</b>'+esc(b.memo)+'</p>':'')+'<footer><span>'+esc(b.code||'번호 미등록')+'</span>'+(/^https?:\/\//.test(b.url)?'<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+(String(b.url).startsWith('https://work.00data.kr/')?'공공일감':'공고 정보')+' ↗</a>':'')+(b.price?'투찰 '+money(b.price):'')+'<button onclick="editBid('+i+')">수정</button><button class="danger" onclick="removeBid('+i+')">'+(b._auto?'숨기기':'삭제')+'</button></footer></article>').join('')||'<div class="emptyList"><b>'+(shown.length?'검색 조건에 맞는 공고가 없습니다.':BidFeed.ready()?'표시할 3~12월 마감 공고가 없습니다.':'자동 조사 목록을 확인 중이거나 불러올 수 없습니다.')+'</b><p>입찰서 제출일 기준입니다. 등록일과 납품일은 선정 기준에서 제외됩니다.</p></div>'
+ $('unhide').hidden=!bids.some(b=>b.hidden==='yes')
  $('undo').disabled=!historyList.length
 }
 function editBid(i){
- editing=i;form.reset();const b=bids[i]||{pct:0}
- for(const el of form.elements)if(el.name&&Object.hasOwn(b,el.name))el.value=b[el.name]
- $('title').textContent=i<0?'입찰 공고 추가':'입찰 공고 수정';panel.showModal()
+ editing=shown[i]||null;form.reset();const b=editing||{pct:0}
+ for(const el of form.elements){
+ if(!el.name)continue
+ const locked=!!b._auto&&['subject','agency','code','url','basis','amount','reg','due','rules'].includes(el.name)
+ el.disabled=locked
+ if(Object.hasOwn(b,el.name))el.value=b[el.name]
+ }
+ $('title').textContent=i<0?'입찰 공고 추가':b._auto?'입찰 진행 내용 수정':'입찰 공고 수정'
+ $('formHelp').textContent=b._auto?'자동 조사 항목은 원문 기준으로 갱신됩니다. 담당자와 진행 상태, 투찰 금액, 메모를 기록하세요.':'제출 마감일은 2027년 3월 1일부터 12월 31일까지 입력할 수 있습니다.'
+ panel.showModal()
 }
-function removeBid(i){if(confirm(bids[i].subject+' 공고를 삭제할까요?'))save(bids.filter((_,n)=>n!==i))}
+function removeBid(i){
+ const b=shown[i]
+ if(!confirm(b.subject+(b._auto?' 공고를 이 브라우저에서 숨길까요?':' 공고를 삭제할까요?')))return
+ if(b._auto)put(b,{hidden:'yes'})
+ else save(bids.filter((_,n)=>n!==b._i))
+}
 form.onsubmit=e=>{
- e.preventDefault();const b=Object.fromEntries(new FormData(form))
- if(!b.subject.trim()||!b.agency.trim()||!valid([b])||time(b.reg)<Infinity&&time(b.reg)>time(b.due))return alert('공고명, 기관명과 등록·제출 기한을 확인하세요.')
- if(b.code.trim()&&bids.some((v,i)=>i!==editing&&v.code===b.code.trim()))return alert('이미 등록한 공고번호입니다.')
- b.code=b.code.trim()
+ e.preventDefault()
+ const fields=Object.fromEntries(new FormData(form))
+ const {_i,_auto,...before}=editing||{}
+ const b={...before,...fields}
+ if(!b.subject?.trim()||!b.agency?.trim()||!valid([b])||!BidFeed.eligible(b)||time(b.reg)<Infinity&&time(b.reg)>time(b.due))return alert('공고명, 기관명, 등록 기한과 2027년 3~12월 제출 일시를 확인하세요.')
+ b.code=(b.code||'').trim()
+ if(b.code&&[...bids.map((v,i)=>({...v,_i:i})),...shown].some(v=>v._i!==_i&&BidFeed.code(v)===BidFeed.code(b)))return alert('이미 등록한 공고번호입니다.')
  if(['제출 완료','낙찰','미낙찰'].includes(b.phase))b.pct=100
- const a=bids.slice();a[editing<0?a.length:editing]=b;panel.close();clearFilters();save(a)
+ panel.close();clearFilters();put(editing||{_i:-1},b)
 }
+panel.addEventListener('close',()=>{editing=null;if(pending){pending=false;render()}})
+function updateRows(){
+ if(panel.open){pending=true;return}
+ render()
+}
+const refreshFeed=BidFeed.start(updateRows)||(()=>Promise.resolve())
+$('syncFeed').onclick=async()=>{const b=$('syncFeed');b.disabled=true;b.textContent='확인 중…';await refreshFeed();b.disabled=false;b.textContent='목록 새로고침'}
 function clearFilters(){$('query').value='';$('filter').value=''}
 $('query').oninput=$('sort').onchange=$('filter').onchange=render
 $('reset').onclick=()=>{clearFilters();$('sort').selectedIndex=0;render()}
 $('add').onclick=()=>editBid(-1)
+$('unhide').onclick=()=>{clearFilters();save(bids.map(b=>b.hidden==='yes'?{...b,hidden:'no'}:b))}
 $('undo').onclick=()=>{if(historyList.length){clearFilters();save(historyList.pop(),false)}}
 $('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,bids})],{type:'application/json'}));a.download='2027_디자인부_입찰관리.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('restore').onclick=()=>$('file').click()
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{let a=JSON.parse(await f.text());if(a.version!==1||!valid(a.bids))throw Error();if(confirm('현재 목록을 백업 '+a.bids.length+'건으로 교체할까요?')){clearFilters();save(a.bids)}}catch{alert('입찰 관리 백업 파일을 확인하세요.')}}
-render();setInterval(render,60000)
+render();setInterval(()=>{if(!document.hidden&&!document.activeElement?.closest("#list"))updateRows()},60000)
 </script></html>
